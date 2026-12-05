@@ -230,6 +230,10 @@ def dashboard():
 def demo():
     return render_template("demo.html")
 
+@app.route("/settings")
+def settings():
+    return render_template("settings.html")
+
 @app.route("/editor")
 def editor():
     user = get_current_user()
