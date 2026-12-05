@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - Qubrix Notes</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/settings.css') }}"
+    />
+  </head>
+  <body id="main-body-settings">
+    <header class="settings-header">
+      <div class="header-content">
+        <a href="/" class="back-link">&larr; Go back</a>
+        <h1>Settings</h1>
+      </div>
+    </header>
+
+    <main id="settings" class="settings-container">
+      <section class="settings-group">
+        <h2>Appearance</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="theme-select">Colour Theme</label>
+          </div>
+          <select
+            id="theme-select"
+            class="setting-control"
+            data-setting="theme"
+          >
+            <option value="system">System Default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="font-family">Editor Font</label>
+          </div>
+          <select
+            id="font-family"
+            class="setting-control"
+            data-setting="fontFamily"
+          >
+            <option value="monospace">Monospace (JetBrains / Fira)</option>
+            <option value="sans">Sans-Serif (Inter / System)</option>
+            <option value="serif">Serif (Georgia / Merriweather)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="font-size">Font Size (px)</label>
+          </div>
+          <input
+            type="number"
+            id="font-size"
+            class="setting-control number-input"
+            data-setting="fontSize"
+            min="12"
+            max="28"
+            value="16"
+          />
+        </div>
+      </section>
+
+      <section class="settings-group">
+        <h2>Editor & Markdown</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="auto-save">Auto Save</label>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              id="auto-save"
+              class="setting-control"
+              data-setting="autoSave"
+              checked
+            />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="spellcheck">Spellcheck</label>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              id="spellcheck"
+              class="setting-control"
+              data-setting="spellcheck"
+              checked
+            />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="live-preview">Sync Scroll</label>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              id="live-preview"
+              class="setting-control"
+              data-setting="syncScroll"
+              checked
+            />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-group">
+        <h2>Data & Storage</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Export All Notes</label>
+          </div>
+          <button type="button" id="export-btn" class="btn btn-secondary">
+            Export Backup
+          </button>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label>Reset Settings</label>
+          </div>
+          <button type="button" id="reset-btn" class="btn btn-danger">
+            Reset Default
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      id="settings-footer"
+      style="
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      "
+    >
+      ©️ 123gamer911, itsu19971223 and ritwikms1812-spec
+    </footer>
+
+    <div id="toast" class="toast">Settings saved</div>
+
+    <script
+      src="{{ url_for('static', filename='js/main.js') }}?v=4"
+      defer
+    ></script>
+  </body>
+</html>

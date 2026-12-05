@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login to Qubrix Notes</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}?v=6"
+    />
+  </head>
+  <body class="auth-page">
+    <main class="logIn">
+      <h1>Welcome back</h1>
+      <p class="auth-intro">Log in to pick up right where you left off.</p>
+      <form action="{{ url_for('login') }}" method="POST">
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Log in</button>
+      </form>
+      <p class="auth-switch">
+        New here? <a href="{{ url_for('signup') }}">Create an account</a>
+      </p>
+    </main>
+    <footer class="site-footer">
+      🄫2026 itsu19971223, uSER12157, 123Gamer911
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
