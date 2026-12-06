@@ -455,6 +455,7 @@ textarea {
 }
 
 .editor-home-link,
+.editor-settings-link,
 .sign-out-button,
 .profile-button,
 .demo-actions a {
@@ -472,6 +473,11 @@ textarea {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+}
+
+.editor-settings-link:hover {
+  border-color: #c6cbd2;
+  background: #f8f9fb;
 }
 
 .editor-home-link svg,
@@ -942,7 +948,7 @@ textarea {
   .editor-header {
     grid-template-columns: minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "home signout profile"
+      "home settings signout"
       "controls controls controls";
     gap: 8px;
     padding: 8px 11px;
@@ -965,8 +971,8 @@ textarea {
     grid-area: signout;
   }
 
-  .editor-actions > .profile-menu {
-    grid-area: profile;
+  .editor-actions > .editor-settings-link {
+    grid-area: settings;
   }
 
   .doc-title-input {
