@@ -27,7 +27,6 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 
-
 def get_secret_key():
     secret_key = os.environ.get("SECRET_KEY")
     if secret_key:
@@ -233,6 +232,9 @@ def demo():
 
 @app.route("/settings")
 def settings():
+    if get_current_user() is None:
+        return redirect(url_for("login"))
+
     return render_template("settings.html")
 
 @app.route("/editor")
