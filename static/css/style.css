@@ -217,6 +217,106 @@ textarea {
   min-height: 100vh;
 }
 
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  display: flex;
+  width: 220px;
+  flex: 0 0 220px;
+  flex-direction: column;
+  gap: 24px;
+  padding: 22px 14px;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+
+.app-sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-sidebar-nav,
+.app-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.app-sidebar-nav a,
+.app-sidebar-footer a,
+.app-sidebar-footer button {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #454a52;
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.app-sidebar-nav a:hover,
+.app-sidebar-footer a:hover,
+.app-sidebar-footer button:hover {
+  background: #f3f5f8;
+}
+
+.app-sidebar-nav a[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.app-sidebar-nav svg,
+.app-sidebar-footer svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.app-sidebar-footer {
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.app-sidebar-footer form {
+  margin: 0;
+}
+
+.app-sidebar-footer button {
+  width: 100%;
+}
+
+.app-content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.dashboard-main {
+  flex: 1;
+}
+
 .dashboard-header {
   display: flex;
   min-height: 68px;
@@ -436,16 +536,26 @@ textarea {
   height: 100vh;
   height: 100dvh;
   min-height: 440px;
-  flex-direction: column;
+  flex-direction: row;
   overflow: hidden;
   background: #f7f8fa;
+}
+
+.editor-app-shell {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.editor-content {
+  min-height: 0;
 }
 
 .editor-header {
   z-index: 2;
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-height: 66px;
   align-items: center;
   gap: 18px;
@@ -492,7 +602,7 @@ textarea {
 }
 
 .editor-title {
-  justify-self: center;
+  justify-self: start;
   margin: 0;
   color: #343940;
   font-size: 0.96rem;
@@ -881,24 +991,23 @@ textarea {
 
 @media (max-width: 980px) {
   .editor-header {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "home title"
-      "actions actions";
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 8px;
   }
 
-  .editor-home-link { grid-area: home; }
-  .editor-title { grid-area: title; }
+  .editor-title { justify-self: start; }
 
   .editor-actions {
-    grid-area: actions;
     justify-self: stretch;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
 @media (max-width: 640px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
   .auth-page,
   .home-page {
     padding: 20px 14px 12px;
@@ -946,33 +1055,50 @@ textarea {
   }
 
   .editor-header {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "home settings signout"
-      "controls controls controls";
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding: 8px 11px;
   }
 
   .editor-title {
-    display: none;
+    display: block;
   }
 
   .editor-actions {
-    display: contents;
-  }
-
-  .document-controls {
-    grid-area: controls;
     width: 100%;
   }
 
-  .editor-actions > form {
-    grid-area: signout;
+  .document-controls {
+    width: 100%;
+    flex-wrap: wrap;
   }
 
-  .editor-actions > .editor-settings-link {
-    grid-area: settings;
+  .app-sidebar {
+    width: auto;
+    flex: 0 0 auto;
+    gap: 10px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app-sidebar-nav,
+  .app-sidebar-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .app-sidebar-footer {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .app-sidebar-nav a,
+  .app-sidebar-footer a,
+  .app-sidebar-footer button {
+    min-height: 38px;
+    padding: 0 9px;
   }
 
   .doc-title-input {
