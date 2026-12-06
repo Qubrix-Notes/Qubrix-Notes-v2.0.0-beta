@@ -4,70 +4,63 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Qubrix Notes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=6" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7" />
   </head>
   <body class="editor-page">
-    <header class="editor-header">
-      <a class="editor-home-link" href="{{ url_for('dashboard') }}">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="8" height="8" rx="1.5" />
-          <rect x="13" y="3" width="8" height="5" rx="1.5" />
-          <rect x="13" y="10" width="8" height="11" rx="1.5" />
-          <rect x="3" y="13" width="8" height="8" rx="1.5" />
-        </svg>
-        <span>Dashboard</span>
-      </a>
-      <h1 class="editor-title">Qubrix Notes</h1>
-      <div class="editor-actions">
-        <div class="document-controls">
-          <input
-            type="text"
-            id="doc-title"
-            class="doc-title-input"
-            placeholder="Untitled"
-            aria-label="Document Title"
-            value="{{ document.title if document else '' }}"
-          />
-          <button type="button" id="save-doc-btn" class="save-doc-button">Save</button>
-          <span id="save-status" role="status" aria-live="polite"></span>
-          <select id="download-format" aria-label="Download format">
-            <option value="md">Markdown (.md)</option>
-            <option value="txt">Text (.txt)</option>
-            <option value="docx">Word (.docx)</option>
-          </select>
-          <button type="button" id="download-doc-btn" class="download-md-button">Download</button>
+    <div class="app-shell editor-app-shell">
+      <aside class="app-sidebar">
+        {% set active_page = 'editor' %}
+        {% include '_sidebar.html' %}
+      </aside>
+      <div class="app-content editor-content">
+        <header class="editor-header">
+          <h1 class="editor-title">Qubrix Notes</h1>
+          <div class="editor-actions">
+            <div class="document-controls">
+              <input
+                type="text"
+                id="doc-title"
+                class="doc-title-input"
+                placeholder="Untitled"
+                aria-label="Document Title"
+                value="{{ document.title if document else '' }}"
+              />
+              <button type="button" id="save-doc-btn" class="save-doc-button">Save</button>
+              <span id="save-status" role="status" aria-live="polite"></span>
+              <select id="download-format" aria-label="Download format">
+                <option value="md">Markdown (.md)</option>
+                <option value="txt">Text (.txt)</option>
+                <option value="docx">Word (.docx)</option>
+              </select>
+              <button type="button" id="download-doc-btn" class="download-md-button">Download</button>
+            </div>
+          </div>
+        </header>
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <div class="editor-notices" role="status">
+          {% for message in messages %}
+          <p>{{ message }}</p>
+          {% endfor %}
         </div>
-        <a class="editor-settings-link" href="{{ url_for('settings') }}"
-          >Settings</a
-        >
-        <form action="{{ url_for('logout') }}" method="post">
-          <button class="sign-out-button" type="submit">Sign out</button>
-        </form>
+        {% endif %} {% endwith %}
+        <main class="editor-workspace">
+          <section class="md-editor-container" aria-label="Markdown editor">
+            <div class="input-intface">
+              <textarea
+                id="markdown-input"
+                placeholder="Markdown here..."
+                aria-label="Markdown input"
+                data-document-id="{{ document.id if document else '' }}"
+              >{{ document.content if document else '' }}</textarea>
+            </div>
+          </section>
+          <section class="md-reader-container" aria-label="Markdown preview">
+            <div class="reading-interface"></div>
+          </section>
+        </main>
+        <footer class="site-footer">🄫2026 itsu19971223, uSER12157, 123Gamer911</footer>
       </div>
-    </header>
-    {% with messages = get_flashed_messages() %} {% if messages %}
-    <div class="editor-notices" role="status">
-      {% for message in messages %}
-      <p>{{ message }}</p>
-      {% endfor %}
     </div>
-    {% endif %} {% endwith %}
-    <main class="editor-workspace">
-      <section class="md-editor-container" aria-label="Markdown editor">
-        <div class="input-intface">
-          <textarea
-            id="markdown-input"
-            placeholder="Markdown here..."
-            aria-label="Markdown input"
-            data-document-id="{{ document.id if document else '' }}"
-          >{{ document.content if document else '' }}</textarea>
-        </div>
-      </section>
-      <section class="md-reader-container" aria-label="Markdown preview">
-        <div class="reading-interface"></div>
-      </section>
-    </main>
-    <footer class="site-footer">🄫2026 itsu19971223, uSER12157, 123Gamer911</footer>
     <script src="{{ url_for('static', filename='js/main.js') }}?v=4" defer></script>  
   </body>
 </html>
