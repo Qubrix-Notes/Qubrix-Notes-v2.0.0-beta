@@ -37,109 +37,13 @@
           </select>
           <button type="button" id="download-doc-btn" class="download-md-button">Download</button>
         </div>
+        <a class="editor-settings-link" href="{{ url_for('settings') }}"
+          >Settings</a
+        >
         <form action="{{ url_for('logout') }}" method="post">
           <button class="sign-out-button" type="submit">Sign out</button>
         </form>
-        <div class="profile-menu" data-profile-menu>
-          <button
-            class="profile-button"
-            type="button"
-            aria-label="Open account menu"
-            aria-expanded="false"
-            aria-controls="profile-dropdown"
-            data-profile-toggle
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21a8 8 0 0 1 16 0" />
-            </svg>
-          </button>
-          <section class="profile-dropdown" id="profile-dropdown" hidden>
-            <div class="profile-heading">
-              <span class="profile-avatar" aria-hidden="true"
-                >{{ current_user.name[0]|upper }}</span
-              >
-              <div>
-                <strong>{{ current_user.name }}</strong>
-                <span>{{ current_user.email }}</span>
-              </div>
-            </div>
-            <section class="saved-documents" aria-labelledby="saved-documents-heading">
-              <h2 id="saved-documents-heading">Saved files</h2>
-              <p id="saved-documents-status" role="status" aria-live="polite">
-                Open this menu to view your saved files.
-              </p>
-              <ul
-                class="saved-documents-list"
-                id="saved-documents-list"
-                aria-label="Saved files"
-              ></ul>
-            </section>
-            <form
-              action="{{ url_for('update_account') }}"
-              method="post"
-              class="account-form"
-            >
-              <h2>Edit account</h2>
-              <label>
-                Name
-                <input
-                  type="text"
-                  name="name"
-                  value="{{ current_user.name }}"
-                  required
-                />
-              </label>
-              <label>
-                Email
-                <input
-                  type="email"
-                  name="email"
-                  value="{{ current_user.email }}"
-                  required
-                />
-              </label>
-              <label>
-                Current password <span>(needed to change password)</span>
-                <input
-                  type="password"
-                  name="current_password"
-                  autocomplete="current-password"
-                />
-              </label>
-              <label>
-                New password <span>(leave blank to keep current)</span>
-                <input
-                  type="password"
-                  name="new_password"
-                  autocomplete="new-password"
-                />
-              </label>
-              <button class="save-account-button" type="submit">
-                Save changes
-              </button>
-            </form>
-            <form
-              action="{{ url_for('delete_account') }}"
-              method="post"
-              class="account-delete-form"
-              data-account-delete-form
-            >
-              <label>
-                Confirm password to delete account
-                <input
-                  type="password"
-                  name="password"
-                  autocomplete="current-password"
-                  required
-                />
-              </label>
-              <button class="delete-account-button" type="submit">
-                Delete account
-              </button>
-            </form>
-          </section>
-        </div>
+      </div>
     </header>
     {% with messages = get_flashed_messages() %} {% if messages %}
     <div class="editor-notices" role="status">
