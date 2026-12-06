@@ -6,99 +6,84 @@
     <title>Dashboard ·Qubrix Notes</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}?v=6"
+      href="{{ url_for('static', filename='css/style.css') }}?v=7"
     />
   </head>
   <body class="dashboard-page">
-    <header class="dashboard-header">
-      <a
-        class="brand"
-        href="{{ url_for('dashboard') }}"
-        aria-label="Qubrix Notes dashboard"
-      >
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span>Qubrix Notes</span>
-      </a>
-      <div class="dashboard-header-actions">
-        <span class="welcome-user">{{ current_user.name }}</span>
-        <a
-          class="button button-secondary"
-          href="{{ url_for('settings') }}"
-          >Settings</a
-        >
-        <form action="{{ url_for('logout') }}" method="post">
-          <button class="button button-secondary" type="submit">
-            Sign out
-          </button>
-        </form>
-      </div>
-    </header>
-    <main class="dashboard-main">
-      {% with messages = get_flashed_messages() %} {% if messages %}
-      <div class="dashboard-notices" role="status">
-        {% for message in messages %}
-        <p>{{ message }}</p>
-        {% endfor %}
-      </div>
-      {% endif %} {% endwith %}
-      <section class="dashboard-welcome">
-        <div>
-          <h1>Good to see you, {{ current_user.name }}.</h1>
-          <p class="dashboard-subtitle">
-            Reopen your doc, or start with the new page.
-          </p>
-        </div>
-        <a
-          class="button button-primary new-document-button"
-          href="{{ url_for('editor', new=1) }}"
-        >
-          <span aria-hidden="true">＋</span> New document
-        </a>
-      </section>
-      <section class="dashboard-files" aria-labelledby="saved-files-heading">
-        <div class="section-heading">
-          <div>
-            <h2 id="saved-files-heading">Your saved files</h2>
-            <p>
-              {{ documents|length }} {{ 'file' if documents|length == 1 else
-              'files' }} in your workspace
-            </p>
+    <div class="app-shell">
+      <aside class="app-sidebar">
+        {% set active_page = 'dashboard' %}
+        {% include '_sidebar.html' %}
+      </aside>
+      <div class="app-content dashboard-content">
+        <main class="dashboard-main">
+          {% with messages = get_flashed_messages() %} {% if messages %}
+          <div class="dashboard-notices" role="status">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
           </div>
-        </div>
-        {% if documents %}
-        <ul class="dashboard-file-list">
-          {% for document in documents %}
-          <li>
+          {% endif %} {% endwith %}
+          <section class="dashboard-welcome">
+            <div>
+              <h1>Good to see you, {{ current_user.name }}.</h1>
+              <p class="dashboard-subtitle">
+                Reopen your doc, or start with the new page.
+              </p>
+            </div>
             <a
-              class="dashboard-file"
-              href="{{ url_for('editor', document_id=document.id) }}"
+              class="button button-primary new-document-button"
+              href="{{ url_for('editor', new=1) }}"
             >
-              <span class="file-icon" aria-hidden="true">MD</span>
-              <span class="file-info">
-                <strong>{{ document.title }}</strong>
-                <small>Updated {{ document.updated_at|relative_time }}</small>
-              </span>
-              <span class="file-open" aria-hidden="true">Open&nbsp; →</span>
+              <span aria-hidden="true">＋</span> New document
             </a>
-          </li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <div class="empty-files">
-          <span class="empty-file-icon" aria-hidden="true">✎</span>
-          <h3>No saved files yet</h3>
-          <p>Create a document and save it to see it here.</p>
-          <a
-            class="button button-secondary"
-            href="{{ url_for('editor', new=1) }}"
-            >Create your first document</a
-          >
-        </div>
-        {% endif %}
-      </section>
-    </main>
-    <footer class="site-footer">
-      © 2026 itsu19971223, uSER12157, 123Gamer911
-    </footer>
+          </section>
+          <section class="dashboard-files" aria-labelledby="saved-files-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="saved-files-heading">Your saved files</h2>
+                <p>
+                  {{ documents|length }} {{ 'file' if documents|length == 1 else
+                  'files' }} in your workspace
+                </p>
+              </div>
+            </div>
+            {% if documents %}
+            <ul class="dashboard-file-list">
+              {% for document in documents %}
+              <li>
+                <a
+                  class="dashboard-file"
+                  href="{{ url_for('editor', document_id=document.id) }}"
+                >
+                  <span class="file-icon" aria-hidden="true">MD</span>
+                  <span class="file-info">
+                    <strong>{{ document.title }}</strong>
+                    <small>Updated {{ document.updated_at|relative_time }}</small>
+                  </span>
+                  <span class="file-open" aria-hidden="true">Open&nbsp; →</span>
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty-files">
+              <span class="empty-file-icon" aria-hidden="true">✎</span>
+              <h3>No saved files yet</h3>
+              <p>Create a document and save it to see it here.</p>
+              <a
+                class="button button-secondary"
+                href="{{ url_for('editor', new=1) }}"
+                >Create your first document</a
+              >
+            </div>
+            {% endif %}
+          </section>
+        </main>
+        <footer class="site-footer">
+          © 2026 itsu19971223, uSER12157, 123Gamer911
+        </footer>
+      </div>
+    </div>
   </body>
 </html>
