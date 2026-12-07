@@ -317,6 +317,57 @@ textarea {
   white-space: nowrap;
 }
 
+.sidebar-saved-documents {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-saved-documents h2 {
+  margin: 0;
+  color: #68707a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#sidebar-saved-documents-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.sidebar-saved-documents-list {
+  display: grid;
+  max-height: 240px;
+  gap: 4px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-saved-document {
+  display: block;
+  overflow: hidden;
+  padding: 8px 9px;
+  border-radius: 6px;
+  color: #454a52;
+  font-size: 0.82rem;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-saved-document:hover,
+.sidebar-saved-document[aria-current="page"] {
+  background: #f3f5f8;
+  color: var(--ink);
+}
+
 .app-sidebar-nav a:hover,
 .app-sidebar-nav .editor-menu-trigger:hover,
 .app-sidebar-footer a:hover,
@@ -1164,6 +1215,11 @@ textarea {
     top: 100%;
     left: 0;
     margin-top: 4px;
+  }
+
+  .sidebar-saved-documents {
+    width: 100%;
+    max-width: 220px;
   }
 
   .doc-title-input {
