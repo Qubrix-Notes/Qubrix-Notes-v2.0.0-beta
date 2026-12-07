@@ -1,19 +1,21 @@
 @import url('https://googleapis.com');
 
 :root {
-  --ink: #1c1b18;
-  --muted: #68645c;
-  --accent: #2f5233;
-  --accent-dark: #223d25;
-  --accent-soft: #e7ede7;
-  --line: #e4ded3;
-  --canvas: #fbf9f5;
-  --sidebar-bg: #f4f0e8;
-  --surface: #ffffff;
-  color-scheme: light;
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ink: #F7F7F5;
+  --muted: #B8C7C9;
+  --accent: #FF6B35;
+  --accent-dark: #E65320;
+  --accent-soft: #153F49;
+  --line: #28515A;
+  --canvas: #003B49;
+  --sidebar-bg: #07313B;
+  --surface: #10434D;
+
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
   color: var(--ink);
   background: var(--canvas);
+}
 }
 
 * {
