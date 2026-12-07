@@ -386,41 +386,6 @@ const downloadFile = (content, filename, mimeType) => {
 };
 
 const initializePage = () => {
-  const editorMenu = document.querySelector(".editor-menu");
-  const editorMenuTrigger = document.getElementById("editor-menu-trigger");
-  const editorMenuOptions = document.getElementById("editor-menu-options");
-
-  if (editorMenu && editorMenuTrigger && editorMenuOptions) {
-    const closeEditorMenu = () => {
-      editorMenuOptions.classList.remove("is-open");
-      editorMenuOptions.setAttribute("aria-hidden", "true");
-      editorMenuTrigger.setAttribute("aria-expanded", "false");
-    };
-
-    editorMenuTrigger.addEventListener("click", () => {
-      const isOpen =
-        editorMenuTrigger.getAttribute("aria-expanded") === "true";
-      if (isOpen) {
-        closeEditorMenu();
-      } else {
-        editorMenuOptions.classList.add("is-open");
-        editorMenuOptions.setAttribute("aria-hidden", "false");
-        editorMenuTrigger.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!editorMenu.contains(event.target)) closeEditorMenu();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeEditorMenu();
-        editorMenuTrigger.focus();
-      }
-    });
-  }
-
   const profileMenu = document.querySelector("[data-profile-menu]");
   const profileToggle = document.querySelector("[data-profile-toggle]");
   const profileDropdown = document.getElementById("profile-dropdown");
