@@ -1,72 +1,65 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Qubrix Notes – A free Markdown Editor</title>
-    <meta
-      name="description"
-      content="Write Markdown with less noise and more hashes. Use our free online Markdown editor to write and see your formatting rendered live as you type."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://markdown-editor-f0b1.onrender.com/" />
-    <meta name="msvalidate.01" content="F2C5E8DDFC6790A6D1564DAEC9F75006" />
-    <meta
-      name="google-site-verification"
-      content="vUKpTHLErub7eZbY2vFK6w92I4A5ues2xRN3_skiayo"
-    />
-    <meta property="og:title" content="Online Markdown Editor – Live Preview" />
-    <meta
-      property="og:description"
-      content="Write Markdown and see it rendered live as you type. Less noise. More # hashes."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://markdown-editor-f0b1.onrender.com/"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
-    />
+    <title>Qubrix Notes – Write Without Limits</title>
+    <meta name="description" content="A beautiful, distraction-free Markdown writing workspace." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   </head>
 
   <body class="home-page">
     <main class="home-card">
-      <h1>Qubrix Notes</h1>
-      <h2>Less noise. More # hashes.</h2>
-      <p>
-        Write Markdown and see it rendered live as you type in a fast,
-        distraction-free workspace.
-      </p>
 
-      <nav class="home-links" aria-label="Primary Navigation">
-        <a href="{{ url_for('login') }}">Log in</a>
-        <a href="{{ url_for('signup') }}">Sign up</a>
-        <a href="{{ url_for('demo') }}">Try demo</a>
-      </nav>
+      <div class="hero-content">
+        <span class="eyebrow">YOUR SPACE. YOUR IDEAS.</span>
+
+        <h1>Qubrix Notes<span>.</span></h1>
+
+        <h2>Less noise. More creativity.</h2>
+
+        <p>
+          Your ideas deserve a better space.
+          Write in Markdown, see your work come alive,
+          and focus on what matters.
+        </p>
+
+        <nav class="home-links" aria-label="Primary Navigation">
+          <a href="{{ url_for('login') }}">Log In</a>
+          <a href="{{ url_for('signup') }}">Sign Up</a>
+          <a href="{{ url_for('demo') }}">Try Free</a>
+        </nav>
+      </div>
 
       <section class="features">
-        <h3>Why you should create account for our app?</h3>
+        <h3>Everything you need to create.</h3>
+
         <ul>
           <li>
-            <strong>Real-Time Preview:</strong> Instantly see formatted
-            headings, lists, and code blocks as you type.
+            <strong>Live Preview</strong>
+            See your Markdown formatting instantly.
           </li>
           <li>
-            <strong>Clean Interface:</strong> Minimalist design that keeps your
-            focus entirely on your writing.
+            <strong>Distraction-Free Writing</strong>
+            Keep your attention on your ideas.
           </li>
           <li>
-            <strong>Collaboration feature:</strong> Coming soon in the later
-            update v2.0.0.
+            <strong>Collaboration</strong>
+            Coming soon in a future update.
           </li>
         </ul>
       </section>
+
     </main>
 
     <footer class="site-footer">
-      &copy; 2026 itsu19971223, uSER12157, 123Gamer911
+      &copy; 2026 Qubrix Notes
     </footer>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
