@@ -15,16 +15,31 @@
     </svg>
     <span>Dashboard</span>
   </a>
-  <a
-    href="{{ url_for('editor', new=1) }}"
-    {% if active_page == 'editor' %}aria-current="page"{% endif %}
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 20h9" />
-      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
-    </svg>
-    <span>Editor</span>
-  </a>
+  <div class="editor-menu">
+    <button
+      type="button"
+      class="editor-menu-trigger"
+      id="editor-menu-trigger"
+      aria-expanded="false"
+      aria-controls="editor-menu-options"
+      {% if active_page == 'editor' %}aria-current="page"{% endif %}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+      </svg>
+      <span>New</span>
+      <svg class="editor-menu-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+    <div class="editor-menu-options" id="editor-menu-options" role="menu" aria-hidden="true">
+      <a href="{{ url_for('editor', new=1, mode='word') }}" role="menuitem">Word</a>
+      <a href="{{ url_for('editor', new=1, mode='markdown') }}" role="menuitem">Markdown</a>
+      <a href="{{ url_for('editor', new=1, mode='todo') }}" role="menuitem">ToDo</a>
+      <a href="{{ url_for('editor', new=1, mode='list') }}" role="menuitem">List</a>
+    </div>
+  </div>
 </nav>
 <div class="app-sidebar-footer">
   <a href="{{ url_for('settings') }}">
