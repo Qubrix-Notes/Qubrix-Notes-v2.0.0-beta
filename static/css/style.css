@@ -250,6 +250,7 @@ textarea {
 }
 
 .app-sidebar-nav a,
+.app-sidebar-nav .editor-menu-trigger,
 .app-sidebar-footer a,
 .app-sidebar-footer button {
   display: flex;
@@ -268,7 +269,56 @@ textarea {
   cursor: pointer;
 }
 
+.editor-menu {
+  position: relative;
+}
+
+.editor-menu-trigger {
+  width: 100%;
+}
+
+.editor-menu-trigger .editor-menu-chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  transition: transform 160ms ease;
+}
+
+.editor-menu-trigger[aria-expanded="true"] .editor-menu-chevron {
+  transform: rotate(90deg);
+}
+
+.editor-menu-trigger[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.editor-menu-options {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: calc(100% + 8px);
+  display: none;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(31 41 55 / 16%);
+}
+
+.editor-menu-options.is-open {
+  display: block;
+}
+
+.editor-menu-options a {
+  min-height: 38px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
 .app-sidebar-nav a:hover,
+.app-sidebar-nav .editor-menu-trigger:hover,
 .app-sidebar-footer a:hover,
 .app-sidebar-footer button:hover {
   background: #f3f5f8;
@@ -1095,10 +1145,25 @@ textarea {
   }
 
   .app-sidebar-nav a,
+  .app-sidebar-nav .editor-menu-trigger,
   .app-sidebar-footer a,
   .app-sidebar-footer button {
     min-height: 38px;
     padding: 0 9px;
+  }
+
+  .editor-menu {
+    position: static;
+  }
+
+  .editor-menu-trigger {
+    width: auto;
+  }
+
+  .editor-menu-options {
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
   }
 
   .doc-title-input {
