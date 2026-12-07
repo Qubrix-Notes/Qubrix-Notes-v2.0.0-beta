@@ -6,7 +6,7 @@
     <title>Qubrix Notes</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7" />
   </head>
-  <body class="editor-page">
+  <body class="editor-page" data-editor-mode="{{ editor_mode }}">
     <div class="app-shell editor-app-shell">
       <aside class="app-sidebar">
         {% set active_page = 'editor' %}
@@ -28,9 +28,9 @@
               <button type="button" id="save-doc-btn" class="save-doc-button">Save</button>
               <span id="save-status" role="status" aria-live="polite"></span>
               <select id="download-format" aria-label="Download format">
-                <option value="md">Markdown (.md)</option>
+                <option value="md" {% if editor_mode != 'word' %}selected{% endif %}>Markdown (.md)</option>
                 <option value="txt">Text (.txt)</option>
-                <option value="docx">Word (.docx)</option>
+                <option value="docx" {% if editor_mode == 'word' %}selected{% endif %}>Word (.docx)</option>
               </select>
               <button type="button" id="download-doc-btn" class="download-md-button">Download</button>
             </div>
@@ -48,7 +48,7 @@
             <div class="input-intface">
               <textarea
                 id="markdown-input"
-                placeholder="Markdown here..."
+                placeholder="{% if editor_mode == 'word' %}Write your document...{% elif editor_mode == 'todo' %}- [ ] New task{% elif editor_mode == 'list' %}- List item{% else %}Markdown here...{% endif %}"
                 aria-label="Markdown input"
                 data-document-id="{{ document.id if document else '' }}"
               >{{ document.content if document else '' }}</textarea>
