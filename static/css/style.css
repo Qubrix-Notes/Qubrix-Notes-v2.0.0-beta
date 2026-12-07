@@ -884,3 +884,86 @@ textarea {
     transition: none;
   }
 }
+
+/* QUBRIX NOTES - TEAL & ORANGE HOMEPAGE */
+
+.home-page {
+  background:
+    radial-gradient(circle at 15% 20%, #155866 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, #16434D 0%, transparent 40%),
+    #003B49;
+  color: #F7F7F5;
+}
+
+.home-card {
+  background: rgb(16 67 77 / 88%);
+  border: 1px solid #28515A;
+  box-shadow: 0 25px 80px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(12px);
+}
+
+.home-card h1 {
+  color: #F7F7F5;
+}
+
+.home-card h1 span {
+  color: #FF6B35;
+}
+
+.home-card h2 {
+  color: #FF6B35;
+}
+
+.home-card .eyebrow {
+  color: #FF9A70;
+}
+
+.home-card .hero-content > p {
+  color: #D0DEDF;
+}
+
+.home-links a {
+  background: #FF6B35;
+  border-color: #FF6B35;
+  color: #003B49;
+}
+
+.home-links a:hover {
+  background: #E65320;
+  border-color: #E65320;
+  box-shadow: 0 10px 28px rgb(255 107 53 / 25%);
+}
+
+.home-links a:nth-child(n+2) {
+  background: transparent;
+  border-color: #73949A;
+  color: #F7F7F5;
+}
+
+.home-links a:nth-child(n+2):hover {
+  background: #28515A;
+  border-color: #FF6B35;
+}
+
+.features {
+  border-color: #28515A;
+}
+
+.features h3 {
+  color: #F7F7F5;
+}
+
+.features li {
+  background: #07313B;
+  border-color: #28515A;
+  color: #B8C7C9;
+}
+
+.features li strong {
+  color: #FF9A70;
+}
+
+.home-page .site-footer {
+  border-color: #28515A;
+  color: #B8C7C9;
+}
