@@ -245,6 +245,9 @@ def editor():
         return redirect(url_for("login"))
 
     document_id = request.args.get("document_id", type=int)
+    editor_mode = request.args.get("mode", "markdown").lower()
+    if editor_mode not in {"word", "markdown", "todo", "list"}:
+        editor_mode = "markdown"
 
     conn = get_db_connection()
 
@@ -283,7 +286,8 @@ def editor():
     return render_template(
         "index.html",
         current_user=user,
-        document=document
+        document=document,
+        editor_mode=editor_mode
     )
 
 @app.route("/documents", methods=["POST"])
