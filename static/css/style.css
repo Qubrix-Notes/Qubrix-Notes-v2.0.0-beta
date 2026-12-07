@@ -702,3 +702,183 @@ textarea {
     align-items: flex-start;
   }
 }
+
+/* =================================
+   QUBRIX NOTES - HOMEPAGE REDESIGN
+================================= */
+
+.home-page {
+  position: relative;
+  overflow-x: hidden;
+  padding: 60px 24px 20px;
+  background:
+    radial-gradient(ellipse at 15% 20%, #dce9dc 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #e7e0d1 0%, transparent 45%),
+    #fbf9f5;
+  font-family: "DM Sans", sans-serif;
+}
+
+.home-card {
+  position: relative;
+  width: min(100%, 900px);
+  padding: clamp(40px, 8vw, 85px);
+  border: 1px solid rgb(47 82 51 / 12%);
+  border-radius: 28px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 25px 80px rgb(28 27 24 / 9%);
+  animation: home-appear 800ms ease both;
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.home-card .eyebrow {
+  color: #527653;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.home-card h1 {
+  margin: 18px 0 0;
+  color: #202124;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.home-card h1 span {
+  color: #527653;
+}
+
+.home-card h2 {
+  margin-top: 18px;
+  color: #527653;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 600;
+}
+
+.home-card .hero-content > p {
+  max-width: 540px;
+  margin: 22px auto 0;
+  color: #68645c;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.home-links {
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.home-links a {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid #2f5233;
+  border-radius: 12px;
+  background: #2f5233;
+  color: white;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.home-links a:hover {
+  transform: translateY(-4px);
+  background: #223d25;
+  box-shadow: 0 10px 25px rgb(47 82 51 / 20%);
+}
+
+.home-links a:nth-child(n+2) {
+  border-color: #d8e0d6;
+  background: #f4f7f2;
+  color: #2f5233;
+}
+
+.home-links a:nth-child(n+2):hover {
+  border-color: #2f5233;
+  background: #e7ede7;
+}
+
+.features {
+  margin-top: 65px;
+  padding-top: 35px;
+  border-top: 1px solid #e4ded3;
+}
+
+.features h3 {
+  margin: 0 0 22px;
+  color: #202124;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.features ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  padding: 20px;
+  border: 1px solid #e4ded3;
+  border-radius: 14px;
+  background: #fbf9f5;
+  color: #68645c;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.features li strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #2f5233;
+  font-size: 1rem;
+}
+
+.home-page .site-footer {
+  width: min(100%, 900px);
+  margin-top: 30px;
+}
+
+@keyframes home-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .features ul {
+    grid-template-columns: 1fr;
+  }
+
+  .home-links {
+    flex-direction: column;
+  }
+
+  .home-links a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card {
+    animation: none;
+  }
+
+  .home-links a {
+    transition: none;
+  }
+}
