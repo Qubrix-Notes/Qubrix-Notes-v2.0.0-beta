@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard ·Qubrix Notes</title>
+    <title>Notes · Qubrix</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}?v=7"
+      href="{{ url_for('static', filename='css/style.css') }}?v=8"
     />
   </head>
   <body class="dashboard-page">
     <div class="app-shell">
       <aside class="app-sidebar">
-        {% set active_page = 'dashboard' %}
-        {% include '_sidebar.html' %}
+        {% set active_page = 'dashboard' %} {% include '_sidebar.html' %}
       </aside>
+
       <div class="app-content dashboard-content">
         <main class="dashboard-main">
           {% with messages = get_flashed_messages() %} {% if messages %}
@@ -24,30 +24,35 @@
             {% endfor %}
           </div>
           {% endif %} {% endwith %}
-          <section class="dashboard-welcome">
+
+          <header class="dashboard-welcome">
             <div>
-              <h1>Good to see you, {{ current_user.name }}.</h1>
+              <span class="workspace-kicker">Workspace</span>
+              <h1>Welcome back, {{ current_user.name }}.</h1>
               <p class="dashboard-subtitle">
-                Reopen your doc, or start with the new page.
+                Pick up where you left off or start a blank note.
               </p>
             </div>
             <a
               class="button button-primary new-document-button"
               href="{{ url_for('editor', new=1) }}"
             >
-              <span aria-hidden="true">＋</span> New document
+              <span aria-hidden="true">+</span> New note
             </a>
-          </section>
-          <section class="dashboard-files" aria-labelledby="saved-files-heading">
+          </header>
+
+          <section
+            class="dashboard-files"
+            aria-labelledby="saved-files-heading"
+          >
             <div class="section-heading">
-              <div>
-                <h2 id="saved-files-heading">Your saved files</h2>
-                <p>
-                  {{ documents|length }} {{ 'file' if documents|length == 1 else
-                  'files' }} in your workspace
-                </p>
-              </div>
+              <h2 id="saved-files-heading">
+                Recent notes
+                <span class="file-count">({{ documents|length }})</span>
+              </h2>
+              <span class="sort-label">Sorted by last edited</span>
             </div>
+
             {% if documents %}
             <ul class="dashboard-file-list">
               {% for document in documents %}
@@ -56,32 +61,38 @@
                   class="dashboard-file"
                   href="{{ url_for('editor', document_id=document.id) }}"
                 >
-                  <span class="file-icon" aria-hidden="true">MD</span>
+                  <span class="file-icon" aria-hidden="true">.md</span>
                   <span class="file-info">
                     <strong>{{ document.title }}</strong>
-                    <small>Updated {{ document.updated_at|relative_time }}</small>
+                    <small
+                      >Edited {{ document.updated_at|relative_time }}</small
+                    >
                   </span>
-                  <span class="file-open" aria-hidden="true">Open&nbsp; →</span>
+                  <span class="file-open" aria-hidden="true">Open &rarr;</span>
                 </a>
               </li>
               {% endfor %}
             </ul>
             {% else %}
             <div class="empty-files">
-              <span class="empty-file-icon" aria-hidden="true">✎</span>
-              <h3>No saved files yet</h3>
-              <p>Create a document and save it to see it here.</p>
+              <h3>Nothing here yet</h3>
+              <p>Your saved markdown notes will appear here.</p>
               <a
                 class="button button-secondary"
                 href="{{ url_for('editor', new=1) }}"
-                >Create your first document</a
               >
+                Write your first note
+              </a>
             </div>
             {% endif %}
           </section>
         </main>
+
         <footer class="site-footer">
-          © 2026 itsu19971223, uSER12157, 123Gamer911
+          <span>Qubrix Notes</span>
+          <span
+            >Built by itsu19971223, uSER12157, 123Gamer911 &middot; 2026</span
+          >
         </footer>
       </div>
     </div>
