@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const openMenu = () => {
       clearTimeout(closeTimeout);
       menuContainer.classList.add("is-open");
+      menuOptions.classList.add("is-open");
       triggerBtn.setAttribute("aria-expanded", "true");
       menuOptions.setAttribute("aria-hidden", "false");
     };
@@ -21,10 +22,32 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeMenu = () => {
       closeTimeout = setTimeout(() => {
         menuContainer.classList.remove("is-open");
+        menuOptions.classList.remove("is-open");
         triggerBtn.setAttribute("aria-expanded", "false");
         menuOptions.setAttribute("aria-hidden", "true");
       }, 150);
     };
+
+    triggerBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (triggerBtn.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!menuContainer.contains(event.target)) closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        triggerBtn.focus();
+      }
+    });
 
     menuContainer.addEventListener("mouseenter", openMenu);
     menuContainer.addEventListener("mouseleave", closeMenu);
