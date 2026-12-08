@@ -6,7 +6,7 @@
     <title>Qubrix Notes - Demo</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}?v=6"
+      href="{{ url_for('static', filename='css/style.css') }}?v=9"
     />
     <meta name="msvalidate.01" content="F2C5E8DDFC6790A6D1564DAEC9F75006" />
   </head>
@@ -28,7 +28,7 @@
     </header>
     <main class="editor-workspace">
       <section class="md-editor-container" aria-label="Markdown editor">
-        <div class="input-intface">
+        <section class="input-intface" aria-label="Write your Markdown">
           <textarea
             id="markdown-input"
             placeholder="Markdown here..."
@@ -40,10 +40,10 @@ Type on the left and see the preview update on the right. You can delete this te
 
 **Bold**, *italic*, and `inline code`</textarea
           >
-        </div>
+        </section>
       </section>
       <section class="md-reader-container" aria-label="Markdown preview">
-        <div class="reading-interface"></div>
+        <article class="reading-interface" aria-label="Rendered preview"></article>
       </section>
     </main>
     <footer class="site-footer">
