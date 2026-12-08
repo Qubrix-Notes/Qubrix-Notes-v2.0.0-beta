@@ -185,8 +185,7 @@ input.number-input {
   font-weight: 500;
   outline: none;
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+    border-color 0.15s;
 }
 
 select.setting-control:hover,
@@ -197,7 +196,6 @@ input.number-input:hover {
 select.setting-control:focus,
 input.number-input:focus {
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px var(--bg-active-pill);
 }
 
 input.number-input {
@@ -264,7 +262,6 @@ input.number-input {
   left: 3px;
   bottom: 3px;
   background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   transition: 0.2s;
   border-radius: 50%;
 }
