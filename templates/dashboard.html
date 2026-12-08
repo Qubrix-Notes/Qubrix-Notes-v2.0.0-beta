@@ -3,36 +3,37 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Notes · Qubrix</title>
+    <title>Dashboard - Qubrix Notes</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}?v=8"
+      href="{{ url_for('static', filename='css/style.css') }}?v=9"
     />
   </head>
   <body class="dashboard-page">
-    <div class="app-shell">
+    <section class="app-shell" aria-label="Qubrix Notes workspace">
       <aside class="app-sidebar">
         {% set active_page = 'dashboard' %} {% include '_sidebar.html' %}
       </aside>
 
-      <div class="app-content dashboard-content">
+      <section class="app-content dashboard-content">
         <main class="dashboard-main">
           {% with messages = get_flashed_messages() %} {% if messages %}
-          <div class="dashboard-notices" role="status">
+          <aside class="dashboard-notices" role="status" aria-label="Notifications">
             {% for message in messages %}
             <p>{{ message }}</p>
             {% endfor %}
-          </div>
+          </aside>
           {% endif %} {% endwith %}
 
           <header class="dashboard-welcome">
-            <div>
+            <section class="dashboard-welcome-copy">
               <span class="workspace-kicker">Workspace</span>
               <h1>Welcome back, {{ current_user.name }}.</h1>
               <p class="dashboard-subtitle">
-                Pick up where you left off or start a blank note.
+                Qubrix Notes is your free workspace for Markdown, Word-ready
+                documents, to-do checklists, and lists.
               </p>
-            </div>
+            </section>
             <a
               class="button button-primary new-document-button"
               href="{{ url_for('editor', new=1) }}"
@@ -45,13 +46,13 @@
             class="dashboard-files"
             aria-labelledby="saved-files-heading"
           >
-            <div class="section-heading">
+            <header class="section-heading">
               <h2 id="saved-files-heading">
                 Recent notes
                 <span class="file-count">({{ documents|length }})</span>
               </h2>
               <span class="sort-label">Sorted by last edited</span>
-            </div>
+            </header>
 
             {% if documents %}
             <ul class="dashboard-file-list">
@@ -74,16 +75,16 @@
               {% endfor %}
             </ul>
             {% else %}
-            <div class="empty-files">
-              <h3>Nothing here yet</h3>
-              <p>Your saved markdown notes will appear here.</p>
+            <section class="empty-files" aria-labelledby="empty-files-heading">
+              <h3 id="empty-files-heading">Nothing here yet</h3>
+              <p>Your saved notes and documents will appear here.</p>
               <a
                 class="button button-secondary"
                 href="{{ url_for('editor', new=1) }}"
               >
                 Write your first note
               </a>
-            </div>
+            </section>
             {% endif %}
           </section>
         </main>
@@ -94,7 +95,7 @@
             >Built by itsu19971223, uSER12157, 123Gamer911 &middot; 2026</span
           >
         </footer>
-      </div>
-    </div>
+      </section>
+    </section>
   </body>
 </html>
