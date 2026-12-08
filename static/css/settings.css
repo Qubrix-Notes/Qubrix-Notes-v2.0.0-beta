@@ -325,3 +325,96 @@ input:checked + .slider:before {
     overflow-x: auto;
   }
 }
+
+/* Dark workspace theme */
+body#main-body-settings {
+  --bg-page: #111b2d;
+  --bg-subtle: #17243a;
+  --bg-active-pill: #263650;
+  --text-primary: #f7f7f2;
+  --text-secondary: #9eabbd;
+  --accent-blue: #a9bedf;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-control: rgba(255, 255, 255, 0.12);
+  --danger-text: #f59b9b;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --danger-border: rgba(220, 38, 38, 0.26);
+  background: #111b2d;
+  color: #f7f7f2;
+}
+
+.settings-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: #0d1625;
+}
+
+.header-content {
+  max-width: 1080px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.back-link {
+  color: #9eabbd;
+}
+
+.back-link:hover {
+  color: #fff;
+}
+
+.settings-container {
+  min-height: calc(100vh - 180px);
+}
+
+.settings-group {
+  padding: 4px 0;
+  border: 0;
+}
+
+.setting-item {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+select.setting-control,
+input.number-input,
+.btn {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #17243a;
+  color: #f7f7f2;
+}
+
+select.setting-control:hover,
+input.number-input:hover,
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #1d2d45;
+}
+
+select.setting-control:focus,
+input.number-input:focus {
+  border-color: #a9bedf;
+  outline: 2px solid rgba(169, 190, 223, 0.14);
+  outline-offset: 1px;
+}
+
+.btn-danger {
+  border-color: var(--danger-border);
+  background: transparent;
+  color: var(--danger-text);
+}
+
+.btn-danger:hover {
+  background: var(--danger-bg);
+}
+
+.slider {
+  background: #263650;
+}
+
+.toast {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #17243a;
+  color: #dfe6ef;
+}
