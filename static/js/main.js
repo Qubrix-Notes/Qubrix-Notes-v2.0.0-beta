@@ -386,6 +386,112 @@ const downloadFile = (content, filename, mimeType) => {
 };
 
 const initializePage = () => {
+  
+  // QUBRIX NOTES - INTERACTIVE PARTICLE BACKGROUND
+  const homePage = document.querySelector(".home-page");
+
+  if (homePage && !homePage.querySelector(".particle-canvas")) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "particle-canvas";
+
+    Object.assign(canvas.style, {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      pointerEvents: "none",
+      zIndex: "0"
+    });
+
+    homePage.style.position = "relative";
+    homePage.style.overflow = "hidden";
+    homePage.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+    const mouse = { x: -1000, y: -1000 };
+    const particleCount = 65;
+    let width = 0;
+    let height = 0;
+    let animationFrame;
+
+    const resizeCanvas = () => {
+      const rect = homePage.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 2 + 1,
+        speedX: (Math.random() - 0.5) * 0.35,
+        speedY: (Math.random() - 0.5) * 0.35
+      });
+    }
+
+    homePage.addEventListener("pointermove", (event) => {
+      const rect = homePage.getBoundingClientRect();
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
+    });
+
+    homePage.addEventListener("pointerleave", () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    const drawParticles = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach((particle) => {
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+
+        if (particle.x < 0 || particle.x > width) particle.speedX *= -1;
+        if (particle.y < 0 || particle.y > height) particle.speedY *= -1;
+
+        const dx = mouse.x - particle.x;
+        const dy = mouse.y - particle.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const influence = Math.max(0, 1 - distance / 130);
+
+        const radius = particle.radius + influence * 4;
+
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 107, 53, ${0.35 + influence * 0.6})`;
+        ctx.shadowBlur = influence * 18;
+        ctx.shadowColor = "#FF6B35";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      animationFrame = requestAnimationFrame(drawParticles);
+    };
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      drawParticles();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrame);
+      } else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        drawParticles();
+      }
+    });
+  }
+
   const profileMenu = document.querySelector("[data-profile-menu]");
   const profileToggle = document.querySelector("[data-profile-toggle]");
   const profileDropdown = document.getElementById("profile-dropdown");
