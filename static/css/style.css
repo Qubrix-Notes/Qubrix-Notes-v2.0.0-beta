@@ -1796,6 +1796,342 @@ textarea {
   .reading-interface {
     min-height: 40vh;
   }
+}
+
+/* Shared dark workspace system */
+.auth-page {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(83, 106, 137, 0.18), transparent 24rem),
+    #111b2d;
+  color: #f7f7f2;
+  padding: 0 20px 20px;
+}
+
+.auth-header {
+  width: min(100%, 480px);
+  min-height: 72px;
+}
+
+.auth-home-link {
+  color: #adb8c8;
+}
+
+.auth-home-link:hover {
+  color: #fff;
+}
+
+.auth-page .logIn,
+.auth-page .signUp {
+  width: min(100%, 480px);
+  margin: auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #17243a;
+  color: #f7f7f2;
+}
+
+.auth-page h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.auth-intro,
+.auth-switch {
+  color: #adb8c8;
+}
+
+.auth-page input {
+  min-height: 52px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #111b2d;
+  color: #fff;
+}
+
+.auth-page input::placeholder {
+  color: #7f8da0;
+}
+
+.auth-page input:focus {
+  border-color: #91a5c2;
+  background: #111b2d;
+  outline: 2px solid rgba(145, 165, 194, 0.18);
+  outline-offset: 0;
+}
+
+.auth-page button {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #111b2d;
+}
+
+.auth-page button:hover {
+  border-color: #dfe6ef;
+  background: #dfe6ef;
+  color: #111b2d;
+}
+
+.auth-switch a {
+  color: #fff;
+}
+
+.auth-page .site-footer {
+  width: min(100%, 480px);
+  color: #7f8da0;
+}
+
+.dashboard-page,
+.editor-page {
+  background: #111b2d;
+  color: #f7f7f2;
+}
+
+.app-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d1625;
+  color: #f7f7f2;
+}
+
+.app-sidebar-brand,
+.app-sidebar-nav a,
+.app-sidebar-nav .editor-menu-trigger,
+.app-sidebar-footer a,
+.app-sidebar-footer button,
+.sidebar-saved-document,
+.sidebar-saved-documents h2,
+#sidebar-saved-documents-status {
+  color: #adb8c8;
+}
+
+.brand-mark {
+  background: #f7f7f2;
+  color: #111b2d;
+}
+
+.app-sidebar-nav a[aria-current="page"],
+.editor-menu-trigger[aria-current="page"],
+.editor-menu-trigger:hover,
+.app-sidebar-nav a:hover,
+.app-sidebar-footer a:hover,
+.app-sidebar-footer button:hover,
+.sidebar-saved-document:hover,
+.sidebar-saved-document[aria-current="page"] {
+  background: #1a2940;
+  color: #fff;
+}
+
+.editor-menu-options {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #17243a;
+}
+
+.editor-menu-options a {
+  color: #dfe6ef;
+}
+
+.sidebar-saved-documents,
+.app-sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.app-content {
+  background: #111b2d;
+}
+
+.dashboard-main {
+  width: min(100% - 64px, 1080px);
+  padding-top: 64px;
+  color: #f7f7f2;
+}
+
+.dashboard-welcome {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.workspace-kicker,
+.eyebrow {
+  color: #91a5c2;
+}
+
+.dashboard-welcome h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.dashboard-subtitle,
+.sort-label,
+.file-info small,
+.file-open,
+.empty-files p {
+  color: #9eabbd;
+}
+
+.new-document-button,
+.button-primary,
+.save-doc-button,
+.download-md-button {
+  border-color: #fff;
+  background: #fff;
+  color: #111b2d;
+}
+
+.new-document-button:hover,
+.button-primary:hover,
+.save-doc-button:hover,
+.download-md-button:hover {
+  border-color: #dfe6ef;
+  background: #dfe6ef;
+  color: #111b2d;
+}
+
+.dashboard-notices,
+.editor-notices {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #17243a;
+  color: #cbd5e2;
+}
+
+.section-heading h2,
+.file-info strong {
+  color: #f7f7f2;
+}
+
+.dashboard-file-list,
+.dashboard-file-list li + li,
+.empty-files {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.dashboard-file:hover {
+  background: #17243a;
+}
+
+.dashboard-file:hover .file-info strong {
+  color: #fff;
+}
+
+.file-icon {
+  background: #263650;
+  color: #dfe6ef;
+}
+
+.empty-files {
+  border-style: solid;
+  background: #17243a;
+}
+
+.button-secondary {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #17243a;
+  color: #fff;
+}
+
+.button-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #1d2d45;
+  color: #fff;
+}
+
+.dashboard-page .site-footer,
+.editor-page .site-footer {
+  width: min(100% - 48px, 1080px);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #7f8da0;
+}
+
+.editor-header {
+  min-height: 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d1625;
+  color: #f7f7f2;
+}
+
+.editor-home-link,
+.editor-settings-link,
+.sign-out-button,
+.editor-title {
+  color: #f7f7f2;
+  text-decoration: none;
+}
+
+.editor-home-link,
+.editor-settings-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.sign-out-button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.editor-mode-description,
+#save-status {
+  color: #9eabbd;
+}
+
+.doc-title-input,
+#download-format {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #17243a;
+  color: #f7f7f2;
+}
+
+.editor-workspace {
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.md-editor-container,
+.md-reader-container {
+  background: #111b2d;
+  color: #dfe6ef;
+}
+
+#markdown-input {
+  background: #111b2d;
+  color: #dfe6ef;
+  caret-color: #fff;
+}
+
+#markdown-input::placeholder {
+  color: #66758a;
+}
+
+.reading-interface {
+  color: #dfe6ef;
+}
+
+.reading-interface h1,
+.reading-interface h2,
+.reading-interface h3,
+.reading-interface h4 {
+  color: #fff;
+}
+
+.reading-interface a {
+  color: #a9bedf;
+}
+
+.reading-interface pre {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d1625;
+  color: #dfe6ef;
+}
+
+.editor-page .demo-actions a,
+.editor-page .editor-settings-link {
+  color: #dfe6ef;
+  text-decoration: none;
 
   .doc-title-input {
     min-width: 120px;
