@@ -15,7 +15,7 @@
     </svg>
     <span>Dashboard</span>
   </a>
-  <div class="editor-menu">
+  <section class="editor-menu" aria-label="Create a new document">
     <button
       type="button"
       class="editor-menu-trigger"
@@ -33,33 +33,25 @@
         <path d="m9 18 6-6-6-6" />
       </svg>
     </button>
-    <div
+    <section
       class="editor-menu-options"
       id="editor-menu-options"
-      role="menu"
+      aria-label="Choose a document format"
       aria-hidden="true"
     >
-      <a href="{{ url_for('editor', new=1, mode='word') }}" role="menuitem"
-        >Word</a
-      >
-      <a href="{{ url_for('editor', new=1, mode='markdown') }}" role="menuitem"
-        >Markdown</a
-      >
-      <a href="{{ url_for('editor', new=1, mode='todo') }}" role="menuitem"
-        >Todo</a
-      >
-      <a href="{{ url_for('editor', new=1, mode='list') }}" role="menuitem"
-        >List</a
-      >
-    </div>
-  </div>
+      <a href="{{ url_for('editor', new=1, mode='word') }}">Word</a>
+      <a href="{{ url_for('editor', new=1, mode='markdown') }}">Markdown</a>
+      <a href="{{ url_for('editor', new=1, mode='todo') }}">Todo</a>
+      <a href="{{ url_for('editor', new=1, mode='list') }}">List</a>
+    </section>
+  </section>
   <section class="sidebar-saved-documents" aria-labelledby="sidebar-saved-documents-heading">
     <h2 id="sidebar-saved-documents-heading">Saved documents</h2>
     <p id="sidebar-saved-documents-status" role="status">Loading documents...</p>
     <ul id="sidebar-saved-documents-list" class="sidebar-saved-documents-list"></ul>
   </section>
 </nav>
-<div class="app-sidebar-footer">
+<footer class="app-sidebar-footer">
   <a href="{{ url_for('settings') }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="3" />
@@ -79,5 +71,5 @@
       <span>Sign out</span>
     </button>
   </form>
-</div>
+</footer>
 <script src="{{ url_for('static', filename='js/sidebar.js') }}" defer></script>
