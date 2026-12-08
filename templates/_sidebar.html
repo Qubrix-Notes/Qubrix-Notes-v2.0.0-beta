@@ -5,7 +5,14 @@
 <nav class="app-sidebar-nav" aria-label="Main navigation">
   <a
     href="{{ url_for('dashboard') }}"
-    {% if active_page == 'dashboard' %}aria-current="page"{% endif %}
+    {%
+    if
+    active_page=""
+    ="dashboard"
+    %}aria-current="page"
+    {%
+    endif
+    %}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="4" y="4" width="6" height="6" rx="1" />
@@ -22,7 +29,14 @@
       id="editor-menu-trigger"
       aria-expanded="false"
       aria-controls="editor-menu-options"
-      {% if active_page == 'editor' %}aria-current="page"{% endif %}
+      {%
+      if
+      active_page=""
+      ="editor"
+      %}aria-current="page"
+      {%
+      endif
+      %}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20h9" />
@@ -45,10 +59,18 @@
       <a href="{{ url_for('editor', new=1, mode='list') }}">List</a>
     </section>
   </section>
-  <section class="sidebar-saved-documents" aria-labelledby="sidebar-saved-documents-heading">
+  <section
+    class="sidebar-saved-documents"
+    aria-labelledby="sidebar-saved-documents-heading"
+  >
     <h2 id="sidebar-saved-documents-heading">Saved documents</h2>
-    <p id="sidebar-saved-documents-status" role="status">Loading documents...</p>
-    <ul id="sidebar-saved-documents-list" class="sidebar-saved-documents-list"></ul>
+    <p id="sidebar-saved-documents-status" role="status">
+      Loading documents...
+    </p>
+    <ul
+      id="sidebar-saved-documents-list"
+      class="sidebar-saved-documents-list"
+    ></ul>
   </section>
 </nav>
 <footer class="app-sidebar-footer">
