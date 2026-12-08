@@ -11,134 +11,148 @@
   </head>
   <body id="main-body-settings">
     <header class="settings-header">
-      <div class="header-content">
+      <section class="header-content" aria-label="Settings heading">
         <a href="/" class="back-link">&larr; Go back</a>
         <h1>Settings</h1>
-      </div>
+      </section>
     </header>
 
     <main id="settings" class="settings-container">
       <section class="settings-group">
         <h2>Appearance</h2>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="theme-select">Colour Theme</label>
-          </div>
+        <section class="setting-item" aria-labelledby="theme-select-heading">
+          <header class="setting-info">
+            <h3 id="theme-select-heading">Colour Theme</h3>
+            <p class="setting-desc">Choose the appearance used across the app.</p>
+          </header>
           <select
             id="theme-select"
             class="setting-control"
             data-setting="theme"
+            aria-labelledby="theme-select-heading"
           >
             <option value="system">System Default</option>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
-        </div>
+        </section>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="font-family">Editor Font</label>
-          </div>
+        <section class="setting-item" aria-labelledby="font-family-heading">
+          <header class="setting-info">
+            <h3 id="font-family-heading">Editor Font</h3>
+            <p class="setting-desc">Pick a type style for comfortable writing.</p>
+          </header>
           <select
             id="font-family"
             class="setting-control"
             data-setting="fontFamily"
+            aria-labelledby="font-family-heading"
           >
             <option value="monospace">Monospace (JetBrains / Fira)</option>
             <option value="sans">Sans-Serif (Inter / System)</option>
             <option value="serif">Serif (Georgia / Merriweather)</option>
           </select>
-        </div>
+        </section>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="font-size">Font Size (px)</label>
-          </div>
+        <section class="setting-item" aria-labelledby="font-size-heading">
+          <header class="setting-info">
+            <h3 id="font-size-heading">Font Size (px)</h3>
+            <p class="setting-desc">Adjust editor text between 12 and 28 pixels.</p>
+          </header>
           <input
             type="number"
             id="font-size"
             class="setting-control number-input"
             data-setting="fontSize"
+            aria-labelledby="font-size-heading"
             min="12"
             max="28"
             value="16"
           />
-        </div>
+        </section>
       </section>
 
       <section class="settings-group">
         <h2>Editor & Markdown</h2>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="auto-save">Auto Save</label>
-          </div>
+        <section class="setting-item" aria-labelledby="auto-save-heading">
+          <header class="setting-info">
+            <h3 id="auto-save-heading">Auto Save</h3>
+            <p class="setting-desc">Save changes automatically while you write.</p>
+          </header>
           <label class="toggle-switch">
             <input
               type="checkbox"
               id="auto-save"
               class="setting-control"
               data-setting="autoSave"
+              aria-labelledby="auto-save-heading"
               checked
             />
             <span class="slider"></span>
           </label>
-        </div>
+        </section>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="spellcheck">Spellcheck</label>
-          </div>
+        <section class="setting-item" aria-labelledby="spellcheck-heading">
+          <header class="setting-info">
+            <h3 id="spellcheck-heading">Spellcheck</h3>
+            <p class="setting-desc">Underline possible spelling errors in the editor.</p>
+          </header>
           <label class="toggle-switch">
             <input
               type="checkbox"
               id="spellcheck"
               class="setting-control"
               data-setting="spellcheck"
+              aria-labelledby="spellcheck-heading"
               checked
             />
             <span class="slider"></span>
           </label>
-        </div>
+        </section>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label for="live-preview">Sync Scroll</label>
-          </div>
+        <section class="setting-item" aria-labelledby="sync-scroll-heading">
+          <header class="setting-info">
+            <h3 id="sync-scroll-heading">Sync Scroll</h3>
+            <p class="setting-desc">Keep the editor and preview moving together.</p>
+          </header>
           <label class="toggle-switch">
             <input
               type="checkbox"
               id="live-preview"
               class="setting-control"
               data-setting="syncScroll"
+              aria-labelledby="sync-scroll-heading"
               checked
             />
             <span class="slider"></span>
           </label>
-        </div>
+        </section>
       </section>
 
       <section class="settings-group">
         <h2>Data & Storage</h2>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label>Export All Notes</label>
-          </div>
+        <section class="setting-item" aria-labelledby="export-notes-heading">
+          <header class="setting-info">
+            <h3 id="export-notes-heading">Export All Notes</h3>
+            <p class="setting-desc">Download a backup of your saved notes.</p>
+          </header>
           <button type="button" id="export-btn" class="btn btn-secondary">
             Export Backup
           </button>
-        </div>
+        </section>
 
-        <div class="setting-item">
-          <div class="setting-info">
-            <label>Reset Settings</label>
-          </div>
+        <section class="setting-item" aria-labelledby="reset-settings-heading">
+          <header class="setting-info">
+            <h3 id="reset-settings-heading">Reset Settings</h3>
+            <p class="setting-desc">Restore the default appearance and editor preferences.</p>
+          </header>
           <button type="button" id="reset-btn" class="btn btn-danger">
             Reset Default
           </button>
-        </div>
+        </section>
       </section>
     </main>
 
@@ -154,7 +168,7 @@
       ©️ 123gamer911, itsu19971223 and ritwikms1812-spec
     </footer>
 
-    <div id="toast" class="toast">Settings saved</div>
+    <output id="toast" class="toast" aria-live="polite">Settings saved</output>
 
     <script
       src="{{ url_for('static', filename='js/main.js') }}?v=4"
