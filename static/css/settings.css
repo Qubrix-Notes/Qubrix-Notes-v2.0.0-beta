@@ -144,24 +144,34 @@ body#main-body-settings {
 
 .setting-item {
   display: flex;
+  width: 100%;
+  min-width: 0;
   justify-content: space-between;
   align-items: center;
   padding: 1.15rem 0;
+  border: 0;
   border-bottom: 1px solid var(--border-hairline);
   gap: 1.5rem;
 }
 
-.setting-info label {
+.setting-info {
+  min-width: 0;
+}
+
+.setting-info h3 {
   display: block;
+  margin: 0;
+  color: var(--text-primary);
   font-size: 0.925rem;
   font-weight: 500;
-  color: var(--text-primary);
 }
 
 .setting-desc {
+  display: block;
   font-size: 0.85rem;
   color: var(--text-secondary);
   margin-top: 0.15rem;
+  line-height: 1.45;
 }
 
 select.setting-control,
