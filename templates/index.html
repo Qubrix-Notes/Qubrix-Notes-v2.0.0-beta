@@ -4,19 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Qubrix Notes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=9" />
   </head>
   <body class="editor-page" data-editor-mode="{{ editor_mode }}">
-    <div class="app-shell editor-app-shell">
+    <section class="app-shell editor-app-shell" aria-label="Qubrix Notes workspace">
       <aside class="app-sidebar">
         {% set active_page = 'editor' %}
         {% include '_sidebar.html' %}
       </aside>
-      <div class="app-content editor-content">
+      <section class="app-content editor-content" aria-label="Document editor">
         <header class="editor-header">
-          <h1 class="editor-title">Qubrix Notes</h1>
-          <div class="editor-actions">
-            <div class="document-controls">
+          <section class="editor-heading" aria-label="Editor information">
+            <h1 class="editor-title">Qubrix Notes</h1>
+            <p class="editor-mode-description">
+              {% if editor_mode == 'word' %}
+              Write a document and export it as a Word file (.docx).
+              {% elif editor_mode == 'todo' %}
+              Make a checklist with Markdown tasks, such as <code>- [ ] Task</code>.
+              {% elif editor_mode == 'list' %}
+              Organize ideas with Markdown bullet or numbered lists.
+              {% else %}
+              Write Markdown and see a live preview as you type.
+              {% endif %}
+            </p>
+          </section>
+          <section class="editor-actions" aria-label="Document actions">
+            <section class="document-controls" aria-label="Save and export">
               <input
                 type="text"
                 id="doc-title"
@@ -33,34 +46,34 @@
                 <option value="docx" {% if editor_mode == 'word' %}selected{% endif %}>Word (.docx)</option>
               </select>
               <button type="button" id="download-doc-btn" class="download-md-button">Download</button>
-            </div>
-          </div>
+            </section>
+          </section>
         </header>
         {% with messages = get_flashed_messages() %} {% if messages %}
-        <div class="editor-notices" role="status">
+        <aside class="editor-notices" role="status" aria-label="Notifications">
           {% for message in messages %}
           <p>{{ message }}</p>
           {% endfor %}
-        </div>
+        </aside>
         {% endif %} {% endwith %}
         <main class="editor-workspace">
-          <section class="md-editor-container" aria-label="Markdown editor">
-            <div class="input-intface">
+          <section class="md-editor-container" aria-label="Writing editor">
+            <section class="input-intface" aria-label="Write your document">
               <textarea
                 id="markdown-input"
                 placeholder="{% if editor_mode == 'word' %}Write your document...{% elif editor_mode == 'todo' %}- [ ] New task{% elif editor_mode == 'list' %}- List item{% else %}Markdown here...{% endif %}"
                 aria-label="Markdown input"
                 data-document-id="{{ document.id if document else '' }}"
               >{{ document.content if document else '' }}</textarea>
-            </div>
+            </section>
           </section>
           <section class="md-reader-container" aria-label="Markdown preview">
-            <div class="reading-interface"></div>
+            <article class="reading-interface" aria-label="Rendered preview"></article>
           </section>
         </main>
         <footer class="site-footer">🄫2026 itsu19971223, uSER12157, 123Gamer911</footer>
-      </div>
-    </div>
+      </section>
+    </section>
     <script src="{{ url_for('static', filename='js/main.js') }}?v=4" defer></script>  
   </body>
 </html>
