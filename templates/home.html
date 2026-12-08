@@ -32,20 +32,32 @@
   </head>
 
   <body class="home-page">
-    <main class="home-card">
-      <h1>Qubrix Notes</h1>
-      <h2>Less noise. More # hashes.</h2>
-      <p>
-        Qubrix Notes is a free writing workspace for Markdown, Word-ready
-        documents, to-do checklists, and simple lists. Preview Markdown live,
-        save your work, and download documents when you need them.
-      </p>
-
+    <header class="home-header">
+      <a class="home-brand" href="{{ url_for('index') }}" aria-label="Qubrix Notes home">
+        <span class="home-brand-mark" aria-hidden="true">Q</span>
+        <span>Qubrix Notes</span>
+      </a>
       <nav class="home-links" aria-label="Primary Navigation">
-        <a href="{{ url_for('login') }}">Log in</a>
-        <a href="{{ url_for('signup') }}">Sign up</a>
         <a href="{{ url_for('demo') }}">Try demo</a>
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a class="home-signup" href="{{ url_for('signup') }}">Sign up</a>
       </nav>
+    </header>
+
+    <main class="home-card">
+      <section class="home-hero">
+        <div class="home-logo" aria-hidden="true">
+          <span class="logo-line logo-line-one"></span>
+          <span class="logo-line logo-line-two"></span>
+          <span class="logo-line logo-line-three"></span>
+        </div>
+        <h1>Qubrix Notes</h1>
+        <h2>Less noise. More # hashes.</h2>
+        <p>
+          A calm writing workspace for Markdown, Word-ready documents,
+          checklists, and lists. Write, preview, save, and download.
+        </p>
+      </section>
 
       <section class="features">
         <h3>One free editor, four ways to work</h3>
