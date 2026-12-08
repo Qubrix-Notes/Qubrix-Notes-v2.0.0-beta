@@ -967,3 +967,14 @@ textarea {
   border-color: #28515A;
   color: #B8C7C9;
 }
+/* INTERACTIVE PARTICLE BACKGROUND */
+
+.home-page .particle-canvas {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-page > *:not(.particle-canvas) {
+  position: relative;
+  z-index: 1;
+}
