@@ -1043,3 +1043,59 @@ html.home-scroll-page.section-swap-ready {
     font-size: 19px;
   }
 }
+/* Smooth device transformations */
+.hero-visual {
+  justify-self: center;
+  transition:
+    width 500ms ease,
+    min-height 500ms ease,
+    border-radius 500ms ease,
+    transform 500ms ease,
+    box-shadow 500ms ease;
+}
+
+/* Tablet mode */
+.hero-visual[data-device="tablet"] {
+  width: min(100%, 520px);
+  min-height: 430px;
+  border-radius: 28px;
+  transform: perspective(1400px) rotateY(-2deg);
+}
+
+.hero-visual[data-device="tablet"] .editor-preview {
+  grid-template-columns: 54px 1fr;
+}
+
+/* Phone mode */
+.hero-visual[data-device="phone"] {
+  width: min(100%, 270px);
+  min-height: 430px;
+  border: 7px solid #183b45;
+  border-radius: 38px;
+  transform: none;
+}
+
+.hero-visual[data-device="phone"] .window-bar {
+  height: 34px;
+}
+
+.hero-visual[data-device="phone"] .editor-preview {
+  height: 388px;
+  grid-template-columns: 1fr;
+}
+
+.hero-visual[data-device="phone"] .preview-sidebar {
+  display: none;
+}
+
+.hero-visual[data-device="phone"] .preview-page {
+  padding: 35px 18px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual,
+  .device-option {
+    transition: none;
+  }
+}
