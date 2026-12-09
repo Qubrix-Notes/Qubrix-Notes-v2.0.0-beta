@@ -1231,3 +1231,46 @@ html.home-scroll-page.section-swap-ready {
     animation: none;
   }
 }
+
+/* Restore natural website scrolling */
+html.home-scroll-page {
+  scroll-snap-type: none !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+html.home-scroll-page.section-swap-ready {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.home-page.section-swap-ready {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  overscroll-behavior: auto;
+}
+
+.home-page.section-swap-ready .home-card {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.home-page.section-swap-ready .home-card > section,
+.home-page.section-swap-ready .home-card > .home-footer {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: initial;
+  max-height: none !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.home-page.section-swap-ready .home-card > [hidden] {
+  display: block !important;
+}
