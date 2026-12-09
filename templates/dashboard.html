@@ -8,6 +8,10 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}?v=9"
     />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}?v=1"
+    />
   </head>
   <body class="dashboard-page">
     <section class="app-shell" aria-label="Qubrix Notes workspace">
@@ -97,5 +101,9 @@
         </footer>
       </section>
     </section>
+    <script
+      src="{{ url_for('static', filename='js/dashboard.js') }}"
+      defer
+    ></script>
   </body>
 </html>

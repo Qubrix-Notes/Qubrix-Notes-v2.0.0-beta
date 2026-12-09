@@ -8,6 +8,10 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}?v=6"
     />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/login.css') }}?v=1"
+    />
   </head>
   <body class="auth-page">
     <main class="logIn">
@@ -30,6 +34,9 @@
     <footer class="site-footer">
       🄫2026 itsu19971223, uSER12157, 123Gamer911
     </footer>
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script
+      src="{{ url_for('static', filename='js/login.js') }}"
+      defer
+    ></script>
   </body>
 </html>
