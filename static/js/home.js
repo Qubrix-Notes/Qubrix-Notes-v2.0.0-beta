@@ -247,3 +247,20 @@ document.querySelectorAll(".format-strip button").forEach((button) => {
     button.classList.add("active");
   });
 });
+// Homepage device switcher
+const devicePreview = document.querySelector(".hero-visual");
+const deviceButtons = document.querySelectorAll(".device-option");
+
+deviceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedDevice = button.dataset.device;
+
+    devicePreview.dataset.device = selectedDevice;
+
+    deviceButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+  });
+});
