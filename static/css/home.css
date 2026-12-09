@@ -159,6 +159,11 @@
 }
 
 /* Reference-inspired full-width home experience */
+html.home-scroll-page {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 72px;
+}
+
 .home-page {
   background: #111b2d;
   color: #f7f7f2;
@@ -222,6 +227,7 @@
 .home-hero {
   position: relative;
   display: grid;
+  scroll-snap-align: start;
   min-height: 760px;
   grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
   align-items: center;
@@ -465,6 +471,7 @@
 
 .focus-section {
   display: grid;
+  scroll-snap-align: start;
   min-height: 720px;
   grid-template-columns: 0.85fr 1.15fr;
   align-items: center;
@@ -521,6 +528,7 @@
 }
 
 .features {
+  scroll-snap-align: start;
   min-height: 620px;
   padding: 90px max(54px, calc((100vw - 1180px) / 2));
   background: #111b2d;
@@ -562,6 +570,7 @@
 
 .share-section {
   display: grid;
+  scroll-snap-align: start;
   min-height: 680px;
   grid-template-columns: 0.8fr 1.2fr;
   align-items: center;
@@ -703,6 +712,7 @@
 
 .home-page .home-footer {
   width: 100%;
+  scroll-snap-align: start;
   min-height: 120px;
   padding: 32px max(54px, calc((100vw - 1180px) / 2));
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -727,6 +737,10 @@
 }
 
 @media (max-width: 768px) {
+  html.home-scroll-page {
+    scroll-padding-top: 60px;
+  }
+
   .home-header {
     min-height: 60px;
     padding: 0 14px;
