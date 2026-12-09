@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}"
+    />
     <title>Qubrix Notes – Free Markdown, Word, Todo &amp; List Editor</title>
     <meta
       name="description"
@@ -39,9 +44,11 @@
     <span class="scroll-offer-trigger" aria-hidden="true"></span>
     <header class="home-header">
       <a class="home-brand" href="{{ url_for('index') }}" aria-label="Qubrix Notes home">
-        <span class="home-brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
+        <img
+          class="home-brand-logo"
+          src="{{ url_for('static', filename='images/logo.png') }}"
+          alt=""
+        />
         <span>Qubrix Notes</span>
       </a>
       <nav class="home-links" aria-label="Primary Navigation">

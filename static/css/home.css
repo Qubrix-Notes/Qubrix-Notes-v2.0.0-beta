@@ -28,16 +28,13 @@
   text-decoration: none;
 }
 
-.home-brand-mark {
-  display: inline-grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border: 1px solid #d9d4c9;
-  border-radius: 6px;
-  background: #fff;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.9rem;
+.home-brand-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .home-card {
