@@ -587,3 +587,18 @@ html.home-scroll-page {
     scroll-behavior: auto;
   }
 }
+
+.section-swap-ready .home-card > section[id],
+.section-swap-ready .home-card > .home-footer {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-section,
+.reveal-section.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
