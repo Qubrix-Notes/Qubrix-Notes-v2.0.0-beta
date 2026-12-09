@@ -1123,3 +1123,67 @@ html.home-scroll-page.section-swap-ready {
     filter: blur(0);
   }
 }
+/* 3D rotating device wheel */
+.device-switcher {
+  width: 66px;
+  height: 190px;
+  padding: 0;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  perspective: 500px;
+}
+
+.device-option {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #34515a;
+  opacity: 0.55;
+  transform: scale(0.82) rotateX(15deg);
+  transition: all 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.device-option svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.device-option.active {
+  opacity: 1;
+  transform: scale(1.15) rotateX(0);
+  background: #003b49;
+  color: white;
+  box-shadow: 0 8px 22px rgba(0, 59, 73, 0.3);
+}
+
+.device-option:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .device-switcher {
+    right: 5px;
+    transform: translateY(-50%) scale(0.85);
+  }
+}
