@@ -1,107 +1,238 @@
-const revealItems = document.querySelectorAll(".reveal-section");
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add("is-visible");
-    });
-  },
-  { threshold: 0.14 },
+const trackedSections = Array.from(
+  document.querySelectorAll(".home-card > section[id]"),
 );
-
-revealItems.forEach((item) => revealObserver.observe(item));
-
-const trackedSections = document.querySelectorAll(
-  ".home-card > section[id], .home-footer[id]",
+const footerPanel = document.querySelector(".home-card > .home-footer");
+const panels = footerPanel ? [...trackedSections, footerPanel] : trackedSections;
+const initialSection = trackedSections.find(
+  (section) => `#${section.id}` === window.location.hash,
 );
-const visibleSections = new Set();
-let sectionHashObserver;
+let activePanelIndex = initialSection ? panels.indexOf(initialSection) : 0;
+let transitioning = false;
+let offerDismissed = false;
+let wheelLocked = false;
+let wheelUnlockTimer;
+let touchStart;
 
-const observeActiveSection = () => {
-  sectionHashObserver?.disconnect();
-  visibleSections.clear();
+panels.forEach((panel, index) => {
+  const isActive = index === activePanelIndex;
+  panel.hidden = !isActive;
+  panel.classList.toggle("is-active", isActive);
+  panel.setAttribute("aria-hidden", String(!isActive));
+});
+document.documentElement.classList.add("section-swap-ready");
+document.body.classList.add("section-swap-ready");
 
-  const activeZoneTop = Math.round(window.innerHeight * 0.2);
-  const activeZoneBottom = Math.round(window.innerHeight * 0.65);
-  const activePoint = window.innerHeight * 0.275;
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) entry.target.classList.add("is-visible");
+  });
+});
+document
+  .querySelectorAll(".home-card > .reveal-section")
+  .forEach((section) => revealObserver.observe(section));
 
-  sectionHashObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          visibleSections.add(entry.target);
-        } else {
-          visibleSections.delete(entry.target);
-        }
-      });
+const sectionHashObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
 
-      const activeSection = [...visibleSections].reduce((closest, section) => {
-        if (!closest) return section;
-
-        const sectionBounds = section.getBoundingClientRect();
-        const closestBounds = closest.getBoundingClientRect();
-        const sectionDistance = Math.max(
-          sectionBounds.top - activePoint,
-          activePoint - sectionBounds.bottom,
-          0,
-        );
-        const closestDistance = Math.max(
-          closestBounds.top - activePoint,
-          activePoint - closestBounds.bottom,
-          0,
-        );
-
-        return sectionDistance < closestDistance ? section : closest;
-      }, null);
-
-      if (!activeSection) return;
-
-      const nextHash = `#${activeSection.id}`;
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(window.history.state, "", nextHash);
-      }
-    },
-    {
-      rootMargin: `-${activeZoneTop}px 0px -${activeZoneBottom}px 0px`,
-    },
-  );
-
-  trackedSections.forEach((section) => sectionHashObserver.observe(section));
-};
-
-observeActiveSection();
-window.addEventListener("resize", observeActiveSection, { passive: true });
+    const nextHash = `#${entry.target.id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(window.history.state, "", nextHash);
+    }
+  });
+});
+trackedSections.forEach((section) => sectionHashObserver.observe(section));
 
 const offer = document.querySelector(".scroll-offer");
 const offerClose = document.querySelector(".offer-close");
-const offerTrigger = document.querySelector(".scroll-offer-trigger");
-const footer = document.querySelector(".home-footer");
-let offerDismissed = false;
-let reachedOfferPoint = false;
-let footerVisible = false;
+const updateOffer = () => {
+  if (!offer) return;
 
-if (offer && offerTrigger) {
-  const offerObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.target === offerTrigger) {
-          reachedOfferPoint = !entry.isIntersecting;
-        } else if (entry.target === footer) {
-          footerVisible = entry.isIntersecting;
-        }
-      });
-
-      offer.classList.toggle(
-        "is-visible",
-        !offerDismissed && reachedOfferPoint && !footerVisible,
-      );
-    },
-    { rootMargin: "0px 0px -25% 0px" },
+  offer.classList.toggle(
+    "is-visible",
+    !offerDismissed &&
+      activePanelIndex > 0 &&
+      activePanelIndex < panels.length - 1,
   );
+};
+updateOffer();
 
-  offerObserver.observe(offerTrigger);
-  if (footer) offerObserver.observe(footer);
-}
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+const panelTransitionMs = prefersReducedMotion ? 0 : 180;
+
+const changePanel = (nextIndex) => {
+  if (
+    transitioning ||
+    nextIndex < 0 ||
+    nextIndex >= panels.length ||
+    nextIndex === activePanelIndex
+  ) {
+    return false;
+  }
+
+  transitioning = true;
+  const currentPanel = panels[activePanelIndex];
+  const nextPanel = panels[nextIndex];
+  currentPanel.classList.remove("is-active");
+  currentPanel.classList.add("is-exiting");
+  currentPanel.setAttribute("aria-hidden", "true");
+
+  const showNextPanel = () => {
+    currentPanel.hidden = true;
+    currentPanel.classList.remove("is-exiting");
+    nextPanel.hidden = false;
+    nextPanel.scrollTop = 0;
+    nextPanel.setAttribute("aria-hidden", "false");
+
+    const activateNextPanel = () => {
+      nextPanel.classList.add("is-active");
+      activePanelIndex = nextIndex;
+      updateOffer();
+      window.setTimeout(() => {
+        transitioning = false;
+      }, panelTransitionMs);
+    };
+
+    if (panelTransitionMs === 0) {
+      activateNextPanel();
+    } else {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(activateNextPanel);
+      });
+    }
+  };
+
+  if (panelTransitionMs === 0) {
+    showNextPanel();
+  } else {
+    window.setTimeout(showNextPanel, panelTransitionMs);
+  }
+
+  return true;
+};
+
+const activePanel = () => panels[activePanelIndex];
+const panelCanScroll = (panel, direction) => {
+  if (!panel) return false;
+  return direction > 0
+    ? panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1
+    : panel.scrollTop > 1;
+};
+
+const lockWheelGesture = () => {
+  wheelLocked = true;
+  window.clearTimeout(wheelUnlockTimer);
+  wheelUnlockTimer = window.setTimeout(() => {
+    wheelLocked = false;
+  }, 500);
+};
+
+window.addEventListener(
+  "wheel",
+  (event) => {
+    const direction = Math.sign(event.deltaY);
+    if (!direction) return;
+
+    if (transitioning || wheelLocked) {
+      event.preventDefault();
+      lockWheelGesture();
+      return;
+    }
+    if (panelCanScroll(activePanel(), direction)) return;
+
+    event.preventDefault();
+    if (changePanel(activePanelIndex + direction)) lockWheelGesture();
+  },
+  { passive: false },
+);
+
+window.addEventListener(
+  "touchstart",
+  (event) => {
+    if (event.touches.length !== 1) return;
+    touchStart = {
+      y: event.touches[0].clientY,
+      target: event.target,
+    };
+  },
+  { passive: true },
+);
+
+window.addEventListener(
+  "touchend",
+  (event) => {
+    if (!touchStart || event.changedTouches.length !== 1 || transitioning) {
+      touchStart = null;
+      return;
+    }
+
+    const deltaY = touchStart.y - event.changedTouches[0].clientY;
+    const startTarget = touchStart.target;
+    touchStart = null;
+    if (Math.abs(deltaY) < 60) return;
+    if (
+      startTarget instanceof Element &&
+      startTarget.closest("a, button, input, textarea, select")
+    ) {
+      return;
+    }
+
+    const direction = Math.sign(deltaY);
+    if (!panelCanScroll(activePanel(), direction)) {
+      changePanel(activePanelIndex + direction);
+    }
+  },
+  { passive: true },
+);
+
+window.addEventListener("keydown", (event) => {
+  if (
+    event.target instanceof Element &&
+    event.target.closest("a, button, input, textarea, select, [contenteditable]")
+  ) {
+    return;
+  }
+
+  let direction;
+  if (["ArrowDown", "PageDown"].includes(event.key)) {
+    direction = 1;
+  } else if (["ArrowUp", "PageUp"].includes(event.key)) {
+    direction = -1;
+  } else if (event.key === " " && !event.shiftKey) {
+    direction = 1;
+  } else if (event.key === " " && event.shiftKey) {
+    direction = -1;
+  } else {
+    return;
+  }
+
+  const panel = activePanel();
+  if (panelCanScroll(panel, direction)) {
+    event.preventDefault();
+    panel.scrollBy({
+      top: direction * Math.max(100, panel.clientHeight * 0.8),
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+    return;
+  }
+
+  event.preventDefault();
+  changePanel(activePanelIndex + direction);
+});
+
+document.querySelectorAll('.home-links a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const targetSection = trackedSections.find(
+      (section) => `#${section.id}` === link.getAttribute("href"),
+    );
+    if (!targetSection) return;
+
+    event.preventDefault();
+    changePanel(panels.indexOf(targetSection));
+  });
+});
 
 offerClose?.addEventListener("click", () => {
   offerDismissed = true;
@@ -114,16 +245,5 @@ document.querySelectorAll(".format-strip button").forEach((button) => {
       .querySelectorAll(".format-strip button")
       .forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
-  });
-});
-
-const deviceButtons = document.querySelectorAll(".device-rail button");
-const heroVisual = document.querySelector(".hero-visual");
-
-deviceButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    deviceButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    heroVisual?.setAttribute("data-device", button.dataset.device);
   });
 });
