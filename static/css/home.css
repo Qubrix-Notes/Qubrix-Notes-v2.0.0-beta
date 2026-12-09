@@ -715,3 +715,232 @@
 .home-footer nav a {
   color: #99a5b6;
 }
+
+@media (max-width: 768px) {
+  .home-header {
+    min-height: 60px;
+    padding: 0 14px;
+  }
+
+  .home-brand {
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+
+  .home-brand-mark {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+
+  .home-links {
+    gap: 4px;
+  }
+
+  .home-links a:not(.home-signup) {
+    display: none;
+  }
+
+  .home-links .home-signup {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+
+  .home-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 92px 20px 56px;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-kicker {
+    margin-bottom: 12px;
+    font-size: 0.68rem;
+  }
+
+  .hero-copy h1 {
+    max-width: 100%;
+    font-size: clamp(2.55rem, 13vw, 3.25rem);
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    overflow-wrap: normal;
+  }
+
+  .hero-description {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  .hero-actions a {
+    min-height: 44px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 360px;
+    border-radius: 16px;
+    justify-self: stretch;
+    transform: none;
+  }
+
+  .window-bar {
+    height: 38px;
+  }
+
+  .editor-preview {
+    height: 322px;
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .preview-sidebar {
+    gap: 14px;
+  }
+
+  .preview-page {
+    min-width: 0;
+    padding: 32px 20px;
+  }
+
+  .preview-page h2 {
+    margin: 12px 0 18px;
+    font-size: clamp(1.55rem, 8vw, 2rem);
+  }
+
+  .preview-page ul {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .format-strip {
+    position: static;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .format-strip button {
+    min-height: 36px;
+  }
+
+  .focus-section,
+  .share-section {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 64px 20px;
+  }
+
+  .focus-copy h2,
+  .features-heading h2,
+  .share-copy h2 {
+    font-size: clamp(2.35rem, 12vw, 3.5rem);
+  }
+
+  .focus-window {
+    height: 320px;
+  }
+
+  .features {
+    min-height: auto;
+    padding: 64px 20px;
+  }
+
+  .features-heading {
+    margin-bottom: 28px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    min-height: 180px;
+  }
+
+  .feature-card h3 {
+    margin-top: 36px;
+  }
+
+  .share-card {
+    width: 100%;
+    min-height: 300px;
+  }
+
+  .share-card h3 {
+    margin-top: 72px;
+    font-size: 2.4rem;
+  }
+
+  .device-rail {
+    display: none;
+  }
+
+  .scroll-offer {
+    right: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    max-width: 360px;
+  }
+
+  .home-page .home-footer {
+    min-height: auto;
+    padding: 28px 20px 80px;
+  }
+
+  .home-footer div,
+  .home-footer nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-hero {
+    padding-inline: 16px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.35rem, 12vw, 3rem);
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    padding-inline: 10px;
+  }
+
+  .hero-visual {
+    min-height: 330px;
+  }
+
+  .editor-preview {
+    height: 292px;
+  }
+
+  .preview-page {
+    padding: 28px 14px;
+  }
+
+  .preview-page ul {
+    font-size: 0.74rem;
+  }
+
+  .focus-section,
+  .share-section,
+  .features {
+    padding-inline: 16px;
+  }
+}
