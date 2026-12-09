@@ -200,31 +200,31 @@ def home_page():
 
 @app.route("/dashboard")
 def dashboard():
-    user = get_current_user()
-
-    if user is None:
-        return redirect(url_for("login"))
-
-    conn = get_db_connection()
-
     try:
-        documents = conn.execute(
-            """
-            SELECT id, title, updated_at
-            FROM public.documents
-            WHERE user_id = %s
-            ORDER BY updated_at DESC, id DESC
-            """,
-            (user["id"],)
-        ).fetchall()
-    finally:
-        conn.close()
+        user = get_current_user()
+        if user is None:
+            return redirect(url_for("login"))
 
-    return render_template(
-        "dashboard.html",
-        current_user=user,
-        documents=documents
-    )
+        conn = get_db_connection()
+        try:
+            documents = conn.execute(
+                """
+                SELECT id, title, updated_at
+                FROM public.documents
+                WHERE user_id = %s
+                ORDER BY updated_at DESC, id DESC
+                """,
+                (user["id"],),
+            ).fetchall()
+        finally:
+            conn.close()
+
+        return render_template(
+            "dashboard.html", current_user=user, documents=documents
+        )
+    except Exception as exc:
+        return f"<pre>{traceback.format_exc()}</pre>", 500
+
 
 @app.route("/demo")
 def demo():
