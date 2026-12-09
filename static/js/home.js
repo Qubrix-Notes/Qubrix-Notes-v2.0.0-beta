@@ -247,22 +247,46 @@ document.querySelectorAll(".format-strip button").forEach((button) => {
     button.classList.add("active");
   });
 });
-// Homepage device switcher
+// Rotating device selector wheel
 const devicePreview = document.querySelector(".hero-visual");
-const deviceButtons = document.querySelectorAll(".device-option");
+const deviceSwitcher = document.querySelector(".device-switcher");
+const deviceButtons = Array.from(
+  document.querySelectorAll(".device-option")
+);
+
+const deviceOrder = ["laptop", "tablet", "phone"];
+let currentDeviceIndex = 0;
 
 deviceButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const selectedDevice = button.dataset.device;
+    const selectedIndex = deviceOrder.indexOf(button.dataset.device);
 
-    if (devicePreview.dataset.device === selectedDevice) return;
+    if (selectedIndex === currentDeviceIndex) return;
+
+    const direction =
+      (selectedIndex - currentDeviceIndex + 3) % 3 === 1 ? 1 : -1;
+
+    currentDeviceIndex = selectedIndex;
+
+    deviceSwitcher.classList.remove("wheel-clockwise", "wheel-counterclockwise");
+    void deviceSwitcher.offsetWidth;
+
+    deviceSwitcher.classList.add(
+      direction === 1 ? "wheel-clockwise" : "wheel-counterclockwise"
+    );
 
     deviceButtons.forEach((item) => {
-      const isActive = item === button;
-      item.classList.toggle("active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
     });
 
+    devicePreview.dataset.device = button.dataset.device;
+    devicePreview.classList.remove("device-morph");
+    void devicePreview.offsetWidth;
+    devicePreview.classList.add("device-morph");
+  });
+});
     devicePreview.classList.remove("device-morph");
 
     void devicePreview.offsetWidth;
