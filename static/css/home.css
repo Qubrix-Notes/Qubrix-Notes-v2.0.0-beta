@@ -636,6 +636,16 @@
   background: rgba(255, 255, 255, 0.18);
 }
 
+.scroll-offer-trigger {
+  position: absolute;
+  top: 55vh;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .scroll-offer {
   position: fixed;
   z-index: 45;
