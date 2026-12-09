@@ -287,20 +287,4 @@ deviceButtons.forEach((button) => {
     devicePreview.classList.add("device-morph");
   });
 });
-    devicePreview.classList.remove("device-morph");
-
-    void devicePreview.offsetWidth;
-
-    devicePreview.classList.add("device-morph");
-
-    devicePreview.dataset.device = selectedDevice;
-
-    devicePreview.addEventListener(
-      "animationend",
-      () => {
-        devicePreview.classList.remove("device-morph");
-      },
-      { once: true }
-    );
-  });
-});
+   
