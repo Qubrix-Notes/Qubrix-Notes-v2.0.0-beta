@@ -532,3 +532,58 @@ html.home-scroll-page {
   background: #fff;
   color: #111b2d;
 }
+
+/* Keep all page sections visible when scrolling */
+.reveal-section {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Optionally keep smooth snap scrolling */
+html.home-scroll-page {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+.home-hero,
+.focus-section,
+.features,
+.share-section,
+.home-footer {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.format-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.format-strip button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce5f2;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.format-strip button.active {
+  border-color: #fff;
+  background: #fff;
+  color: #111b2d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-scroll-page {
+    scroll-behavior: auto;
+  }
+}
