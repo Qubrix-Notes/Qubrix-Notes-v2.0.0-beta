@@ -255,12 +255,28 @@ deviceButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const selectedDevice = button.dataset.device;
 
-    devicePreview.dataset.device = selectedDevice;
+    if (devicePreview.dataset.device === selectedDevice) return;
 
     deviceButtons.forEach((item) => {
       const isActive = item === button;
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-pressed", String(isActive));
     });
+
+    devicePreview.classList.remove("device-morph");
+
+    void devicePreview.offsetWidth;
+
+    devicePreview.classList.add("device-morph");
+
+    devicePreview.dataset.device = selectedDevice;
+
+    devicePreview.addEventListener(
+      "animationend",
+      () => {
+        devicePreview.classList.remove("device-morph");
+      },
+      { once: true }
+    );
   });
 });
