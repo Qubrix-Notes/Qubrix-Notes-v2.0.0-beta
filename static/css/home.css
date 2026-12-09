@@ -110,7 +110,13 @@ html.home-scroll-page {
   align-items: center;
   gap: clamp(30px, 5vw, 84px);
   padding: 118px max(54px, calc((100vw - 1180px) / 2)) 92px;
-  background: radial-gradient(circle at 78% 42%, rgba(75, 103, 143, 0.25), transparent 25%), #111b2d;
+  background:
+    radial-gradient(
+      circle at 78% 42%,
+      rgba(75, 103, 143, 0.25),
+      transparent 25%
+    ),
+    #111b2d;
   text-align: left;
 }
 
@@ -342,4 +348,161 @@ html.home-scroll-page {
   flex-direction: column;
   justify-content: center;
   gap: 18px;
+}
+
+/* Make elements include their padding and borders in their declared width. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+  html.home-scroll-page {
+    scroll-snap-type: y proximity;
+  }
+
+  .home-header {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 112px 28px 64px;
+  }
+
+  .hero-copy {
+    max-width: 680px;
+  }
+
+  .hero-copy h1 {
+    max-width: 650px;
+  }
+
+  .hero-visual {
+    max-width: 680px;
+    min-height: 390px;
+    transform: none;
+  }
+
+  .editor-preview {
+    height: 348px;
+  }
+
+  .focus-section,
+  .share-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 32px;
+    padding: 72px 28px;
+  }
+
+  .features {
+    min-height: auto;
+    padding: 72px 28px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-page .home-footer {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+}
+
+/* Phone layout */
+@media (max-width: 560px) {
+  .home-header {
+    min-height: 64px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  html.home-scroll-page {
+    scroll-padding-top: 64px;
+  }
+
+  .home-hero,
+  .focus-section,
+  .features,
+  .share-section {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .home-hero {
+    padding-top: 96px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.8rem, 14vw, 4.2rem);
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .editor-preview {
+    height: 278px;
+    grid-template-columns: 44px 1fr;
+  }
+
+  .preview-sidebar {
+    gap: 12px;
+  }
+
+  .preview-page {
+    padding: 32px 22px;
+  }
+
+  .preview-page h2 {
+    font-size: 1.55rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    min-height: 190px;
+  }
+
+  .share-copy h2,
+  .focus-copy h2,
+  .features-heading h2 {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  .home-page .home-footer {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+/* Respect accessibility preferences for smoother behavior */
+@media (prefers-reduced-motion: reduce) {
+  html.home-scroll-page {
+    scroll-behavior: auto;
+  }
+
+  .hero-visual {
+    transition: none;
+  }
 }
