@@ -250,73 +250,6 @@ html.home-scroll-page {
   object-fit: cover;
 }
 
-.window-bar {
-  display: flex;
-  height: 42px;
-  align-items: center;
-  gap: 6px;
-  padding: 0 14px;
-  border-bottom: 1px solid #d3dbe5;
-  background: #f7f9fb;
-}
-
-.window-bar span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #aeb7c4;
-}
-
-.window-bar b {
-  margin: 0 auto;
-  color: #7b8797;
-  font-size: 0.68rem;
-}
-
-.editor-preview {
-  display: grid;
-  height: 388px;
-  grid-template-columns: 64px 1fr;
-}
-
-.preview-sidebar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  padding-top: 16px;
-  border-right: 1px solid #dfe5ec;
-  background: #eef2f6;
-}
-
-.preview-brand {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 7px;
-  background: #1e2b40;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.preview-page {
-  padding: 52px 58px;
-  background: #fff;
-}
-
-.preview-page h2 {
-  margin: 16px 0 24px;
-  font-family: Georgia, serif;
-  font-size: 2.15rem;
-}
-
-.preview-page p {
-  display: grid;
-  gap: 8px;
-}
-
 .focus-section {
   display: grid;
   min-height: 720px;
@@ -438,10 +371,6 @@ html.home-scroll-page {
     transform: none;
   }
 
-  .editor-preview {
-    height: 348px;
-  }
-
   .focus-section,
   .share-section {
     grid-template-columns: 1fr;
@@ -518,23 +447,6 @@ html.home-scroll-page {
     width: 34px;
     height: 34px;
     padding: 6px;
-  }
-
-  .editor-preview {
-    height: 278px;
-    grid-template-columns: 44px 1fr;
-  }
-
-  .preview-sidebar {
-    gap: 12px;
-  }
-
-  .preview-page {
-    padding: 32px 22px;
-  }
-
-  .preview-page h2 {
-    font-size: 1.55rem;
   }
 
   .features-grid {
