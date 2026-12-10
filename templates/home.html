@@ -82,10 +82,10 @@
               aria-pressed="true"
               title="Laptop"
             >
-              <img
-                src="{{ url_for('static', filename='images/laptop.png') }}"
-                alt=""
-              />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="9" y="7" width="30" height="25" rx="3" />
+                <path d="M5 36h38l-4 4H9z" />
+              </svg>
             </button>
             <button
               type="button"
@@ -95,10 +95,10 @@
               aria-pressed="false"
               title="Tablet"
             >
-              <img
-                src="{{ url_for('static', filename='images/tablet.png') }}"
-                alt=""
-              />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="10" y="3" width="28" height="42" rx="5" />
+                <circle cx="24" cy="40" r="1" />
+              </svg>
             </button>
             <button
               type="button"
@@ -108,33 +108,18 @@
               aria-pressed="false"
               title="Phone"
             >
-              <img
-                src="{{ url_for('static', filename='images/phone.png') }}"
-                alt=""
-              />
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="14" y="3" width="20" height="42" rx="6" />
+                <path d="M21 8h6" />
+                <circle cx="24" cy="40" r="1" />
+              </svg>
             </button>
           </div>
-          <div class="window-bar">
-            <span></span><span></span><span></span>
-            <b>Untitled.md</b>
-          </div>
-          <div class="editor-preview">
-            <aside class="preview-sidebar">
-              <span class="preview-brand">Q</span>
-              <span class="preview-icon"></span>
-              <span class="preview-icon"></span>
-            </aside>
-            <div class="preview-page">
-              <small>YOUR WORKSPACE</small>
-              <h2>Project focus</h2>
-              <p><span></span><span></span><span></span></p>
-              <ul>
-                <li><b></b> Outline the first draft</li>
-                <li><b></b> Review the key ideas</li>
-                <li><b></b> Publish when ready</li>
-              </ul>
-            </div>
-          </div>
+          <img
+            class="website-preview-image"
+            src="{{ url_for('static', filename='images/website-preview.png') }}"
+            alt="Qubrix Notes editor preview"
+          />
         </div>
         <div class="format-strip" aria-label="Available formats">
           <button type="button" class="active">Markdown</button>
