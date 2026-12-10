@@ -113,6 +113,9 @@ const deviceSwitcher = document.querySelector(".device-switcher");
 const deviceButtons = Array.from(
   document.querySelectorAll(".device-option")
 );
+const devicePreviewImage = document.querySelector(
+  ".website-preview-image"
+);
 const deviceOrder = ["laptop", "tablet", "phone"];
 let currentDeviceIndex = 0;
 
@@ -158,6 +161,10 @@ if (devicePreview && deviceSwitcher) {
       });
 
       devicePreview.dataset.device = button.dataset.device;
+      if (devicePreviewImage) {
+        devicePreviewImage.src = button.dataset.image;
+        devicePreviewImage.alt = `Qubrix Notes ${button.dataset.device} preview`;
+      }
       devicePreview.classList.remove("device-morph");
 
       void devicePreview.offsetWidth;
