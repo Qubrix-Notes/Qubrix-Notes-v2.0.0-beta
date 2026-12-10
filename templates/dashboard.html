@@ -15,12 +15,29 @@
     />
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/dashboard.css') }}?v=1"
+      href="{{ url_for('static', filename='css/dashboard.css') }}?v=2"
     />
   </head>
   <body class="dashboard-page">
     <section class="app-shell" aria-label="Qubrix Notes workspace">
-      <aside class="app-sidebar">
+      <button
+        type="button"
+        class="sidebar-toggle"
+        aria-controls="app-sidebar"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+      <button
+        type="button"
+        class="sidebar-backdrop"
+        aria-label="Close navigation"
+        tabindex="-1"
+      ></button>
+      <aside class="app-sidebar" id="app-sidebar">
         {% set active_page = 'dashboard' %} {% include '_sidebar.html' %}
       </aside>
 
@@ -38,10 +55,6 @@
             <section class="dashboard-welcome-copy">
               <span class="workspace-kicker">Workspace</span>
               <h1>Welcome back, {{ current_user.name }}.</h1>
-              <p class="dashboard-subtitle">
-                Qubrix Notes is your free workspace for Markdown, Word-ready
-                documents, to-do checklists, and lists.
-              </p>
             </section>
             <a
               class="button button-primary new-document-button"

@@ -1,4 +1,52 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const appShell = document.querySelector(".app-shell");
+  const sidebar = document.getElementById("app-sidebar");
+  const sidebarToggle = document.querySelector(".sidebar-toggle");
+  const sidebarBackdrop = document.querySelector(".sidebar-backdrop");
+  const mobileSidebar = window.matchMedia("(max-width: 700px)");
+
+  const setSidebarOpen = (isOpen) => {
+    if (!appShell || !sidebar || !sidebarToggle) return;
+
+    appShell.classList.toggle("sidebar-is-open", isOpen);
+    sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+    sidebarToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation",
+    );
+
+    if (mobileSidebar.matches) {
+      sidebar.setAttribute("aria-hidden", String(!isOpen));
+      sidebar.inert = !isOpen;
+    } else {
+      sidebar.removeAttribute("aria-hidden");
+      sidebar.inert = false;
+    }
+  };
+
+  if (appShell && sidebar && sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => {
+      setSidebarOpen(
+        sidebarToggle.getAttribute("aria-expanded") !== "true",
+      );
+    });
+
+    sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+    sidebar.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setSidebarOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && appShell.classList.contains("sidebar-is-open")) {
+        setSidebarOpen(false);
+        sidebarToggle.focus();
+      }
+    });
+
+    mobileSidebar.addEventListener("change", () => setSidebarOpen(false));
+    setSidebarOpen(false);
+  }
+
   const menuContainer = document.querySelector(".editor-menu");
   const triggerBtn = document.getElementById("editor-menu-trigger");
   const menuOptions = document.getElementById("editor-menu-options");
