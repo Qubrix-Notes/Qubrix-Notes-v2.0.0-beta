@@ -109,7 +109,7 @@ document.querySelectorAll(".format-strip button").forEach((button) => {
 });
 
 const devicePreview = document.querySelector(".hero-visual");
-const deviceSwitcher = document.querySelector(".device-switcher");
+const deviceSwitcher = document.querySelector(".device-rail");
 const deviceButtons = Array.from(
   document.querySelectorAll(".device-option")
 );
