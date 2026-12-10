@@ -200,6 +200,44 @@ html.home-scroll-page {
   justify-self: center;
 }
 
+.device-switcher {
+  position: absolute;
+  z-index: 2;
+  top: 52px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #d3dbe5;
+  border-radius: 10px;
+  background: rgba(247, 249, 251, 0.96);
+  box-shadow: 0 4px 14px rgba(30, 43, 64, 0.12);
+}
+
+.device-option {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.device-option:hover,
+.device-option.active {
+  background: #dfe6ef;
+}
+
+.device-option img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .window-bar {
   display: flex;
   height: 42px;
@@ -457,6 +495,17 @@ html.home-scroll-page {
 
   .hero-visual {
     min-height: 320px;
+  }
+
+  .device-switcher {
+    top: 48px;
+    right: 8px;
+  }
+
+  .device-option {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
   }
 
   .editor-preview {

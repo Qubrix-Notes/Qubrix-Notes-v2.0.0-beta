@@ -2,7 +2,6 @@ const panels = Array.from(
   document.querySelectorAll(".home-card > section[id]")
 );
 
-// Remove the old full-panel replacement behavior.
 document.documentElement.classList.remove("section-swap-ready");
 document.body.classList.remove("section-swap-ready");
 
@@ -13,7 +12,6 @@ panels.forEach((panel) => {
   panel.classList.add("is-visible");
 });
 
-// Reveal sections on normal page scrolling.
 const revealSections = document.querySelectorAll(
   ".home-card > .reveal-section"
 );
@@ -95,13 +93,11 @@ window.addEventListener("scroll", updateScrollState, {
 window.addEventListener("resize", updateScrollState);
 updateScrollState();
 
-// Close the account offer.
 offerClose?.addEventListener("click", () => {
   offerDismissed = true;
   offer.classList.remove("is-visible");
 });
 
-// Format-strip format selection.
 document.querySelectorAll(".format-strip button").forEach((button) => {
   button.addEventListener("click", () => {
     document
@@ -112,7 +108,6 @@ document.querySelectorAll(".format-strip button").forEach((button) => {
   });
 });
 
-// Home hero device preview selector.
 const devicePreview = document.querySelector(".hero-visual");
 const deviceSwitcher = document.querySelector(".device-switcher");
 const deviceButtons = Array.from(
@@ -147,7 +142,6 @@ if (devicePreview && deviceSwitcher) {
         "wheel-counterclockwise"
       );
 
-      // Restart the CSS animation.
       void deviceSwitcher.offsetWidth;
 
       deviceSwitcher.classList.add(
@@ -166,7 +160,6 @@ if (devicePreview && deviceSwitcher) {
       devicePreview.dataset.device = button.dataset.device;
       devicePreview.classList.remove("device-morph");
 
-      // Restart the preview transition.
       void devicePreview.offsetWidth;
 
       devicePreview.classList.add("device-morph");

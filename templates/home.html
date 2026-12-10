@@ -73,50 +73,48 @@
           </nav>
         </div>
         <div class="hero-visual" aria-label="Qubrix Notes writing preview">
-<div class="device-switcher" aria-label="Choose device">
-  <button
-    type="button"
-    class="device-option active"
-    data-device="laptop"
-    aria-label="Laptop"
-    aria-pressed="true"
-    title="Laptop"
-  >
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <rect x="9" y="7" width="30" height="25" rx="3"/>
-      <path d="M5 36h38l-4 4H9z"/>
-    </svg>
-  </button>
-
-  <button
-    type="button"
-    class="device-option"
-    data-device="tablet"
-    aria-label="Tablet"
-    aria-pressed="false"
-    title="Tablet"
-  >
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <rect x="10" y="3" width="28" height="42" rx="5"/>
-      <circle cx="24" cy="40" r="1"/>
-    </svg>
-  </button>
-
-  <button
-    type="button"
-    class="device-option"
-    data-device="phone"
-    aria-label="Phone"
-    aria-pressed="false"
-    title="Phone"
-  >
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <rect x="14" y="3" width="20" height="42" rx="6"/>
-      <path d="M21 8h6"/>
-      <circle cx="24" cy="40" r="1"/>
-    </svg>
-  </button>
-</div>          <div class="window-bar">
+          <div class="device-switcher" aria-label="Choose device">
+            <button
+              type="button"
+              class="device-option active"
+              data-device="laptop"
+              aria-label="Laptop"
+              aria-pressed="true"
+              title="Laptop"
+            >
+              <img
+                src="{{ url_for('static', filename='images/laptop.png') }}"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="device-option"
+              data-device="tablet"
+              aria-label="Tablet"
+              aria-pressed="false"
+              title="Tablet"
+            >
+              <img
+                src="{{ url_for('static', filename='images/tablet.png') }}"
+                alt=""
+              />
+            </button>
+            <button
+              type="button"
+              class="device-option"
+              data-device="phone"
+              aria-label="Phone"
+              aria-pressed="false"
+              title="Phone"
+            >
+              <img
+                src="{{ url_for('static', filename='images/phone.png') }}"
+                alt=""
+              />
+            </button>
+          </div>
+          <div class="window-bar">
             <span></span><span></span><span></span>
             <b>Untitled.md</b>
           </div>
