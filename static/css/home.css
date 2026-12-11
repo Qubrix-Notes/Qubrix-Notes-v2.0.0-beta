@@ -61,7 +61,7 @@ html.home-scroll-page { scroll-behavior: smooth; scroll-snap-type: y proximity; 
 .team-heading { max-width:720px; margin-bottom:48px; }
 .team-heading h2 { margin:0; font-size:clamp(3rem,5vw,5.6rem); letter-spacing:-.055em; line-height:1; }
 .team-heading>p:last-child { max-width:560px; margin:24px 0 0; color:#aeb8c8; line-height:1.65; }
-.team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.team-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .team-card { display:flex; min-height:280px; flex-direction:column; padding:28px; border:1px solid rgba(255,255,255,.09); border-radius:12px; background:rgba(255,255,255,.035); }
 .team-avatar { display:grid; width:64px; height:64px; place-items:center; border-radius:50%; background:#647389; color:#fff; font-size:1.35rem; font-weight:700; }
 .team-card h3 { margin:58px 0 8px; font-size:1.25rem; overflow-wrap:anywhere; }
