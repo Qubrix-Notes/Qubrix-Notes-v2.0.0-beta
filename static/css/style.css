@@ -1221,8 +1221,12 @@ textarea {
 
 .editor-title {
   margin: 0;
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-  letter-spacing: -0.025em;
+}
+
+.editor-title img {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 
 .editor-mode-description {
