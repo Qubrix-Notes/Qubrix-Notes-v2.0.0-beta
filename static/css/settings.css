@@ -32,7 +32,7 @@ body.dark-theme {
   padding: 0;
 }
 
-body#main-body-settings {
+body#main-body-settings.dark-theme {
   font-family:
     -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page);
@@ -41,11 +41,11 @@ body#main-body-settings {
   -webkit-font-smoothing: antialiased;
 }
 
-.settings-header {
+body.dark-theme .settings-header {
   border-bottom: 1px solid var(--border-hairline);
 }
 
-.header-content {
+body.dark-theme .header-content {
   max-width: 1080px;
   margin: 0 auto;
   padding: 1.5rem 2rem 1.25rem;
@@ -72,7 +72,7 @@ body#main-body-settings {
   top: 2.5rem;
 }
 
-.back-link {
+body.dark-theme .back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -84,7 +84,7 @@ body#main-body-settings {
   transition: color 0.15s;
 }
 
-.back-link:hover {
+body.dark-theme .back-link:hover {
   color: var(--text-primary);
 }
 
@@ -124,7 +124,7 @@ body#main-body-settings {
   color: var(--accent-blue);
 }
 
-.settings-container {
+body.dark-theme .settings-container {
   max-width: 1080px;
   margin: 0 auto;
   padding: 3rem 2rem 0;
@@ -368,52 +368,52 @@ body#main-body-settings {
   min-height: calc(100vh - 180px);
 }
 
-.settings-group {
+body.dark-theme .settings-group {
   padding: 4px 0;
   border: 0;
 }
 
-.setting-item {
+body.dark-theme .setting-item {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-select.setting-control,
-input.number-input,
-.btn {
+body.dark-theme select.setting-control,
+body.dark-theme input.number-input,
+body.dark-theme .btn {
   border-color: rgba(255, 255, 255, 0.12);
   background: #17243a;
   color: #f7f7f2;
 }
 
-select.setting-control:hover,
-input.number-input:hover,
-.btn-secondary:hover {
+body.dark-theme select.setting-control:hover,
+body.dark-theme input.number-input:hover,
+body.dark-theme .btn-secondary:hover {
   border-color: rgba(255, 255, 255, 0.2);
   background: #1d2d45;
 }
 
-select.setting-control:focus,
-input.number-input:focus {
+body.dark-theme select.setting-control:focus,
+body.dark-theme input.number-input:focus {
   border-color: #a9bedf;
   outline: 2px solid rgba(169, 190, 223, 0.14);
   outline-offset: 1px;
 }
 
-.btn-danger {
+body.dark-theme .btn-danger {
   border-color: var(--danger-border);
   background: transparent;
   color: var(--danger-text);
 }
 
-.btn-danger:hover {
+body.dark-theme .btn-danger:hover {
   background: var(--danger-bg);
 }
 
-.slider {
+body.dark-theme .slider {
   background: #263650;
 }
 
-.toast {
+body.dark-theme .toast {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #17243a;
   color: #dfe6ef;
