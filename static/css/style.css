@@ -1329,9 +1329,11 @@ textarea {
 }
 
 .reading-interface {
+  height: 60vh;
   min-height: 60vh;
   padding: 24px;
   line-height: 1.7;
+  overflow-y: auto;
   overflow-wrap: anywhere;
 }
 
@@ -1794,6 +1796,7 @@ textarea {
 
   #markdown-input,
   .reading-interface {
+    height: 40vh;
     min-height: 40vh;
   }
 }

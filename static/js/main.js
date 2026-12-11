@@ -576,6 +576,40 @@ const initializePage = () => {
   if (mdWriting && mdReading) {
     mdWriting.dataset.dirty = "false";
 
+    const getSyncScrollSetting = () => {
+      try {
+        const settings = JSON.parse(
+          localStorage.getItem("qubrix-settings"),
+        );
+        return settings?.syncScroll !== false;
+      } catch {
+        return true;
+      }
+    };
+
+    let syncingScroll = false;
+    const syncScrollPosition = (source, target) => {
+      if (!getSyncScrollSetting() || syncingScroll) return;
+
+      const sourceRange = source.scrollHeight - source.clientHeight;
+      const targetRange = target.scrollHeight - target.clientHeight;
+      if (sourceRange <= 0 || targetRange <= 0) return;
+
+      syncingScroll = true;
+      target.scrollTop =
+        (source.scrollTop / sourceRange) * targetRange;
+      window.requestAnimationFrame(() => {
+        syncingScroll = false;
+      });
+    };
+
+    mdWriting.addEventListener("scroll", () => {
+      syncScrollPosition(mdWriting, mdReading);
+    });
+    mdReading.addEventListener("scroll", () => {
+      syncScrollPosition(mdReading, mdWriting);
+    });
+
     const updatePreview = () => {
       mdReading.innerHTML = convMd(mdWriting.value);
     };
