@@ -116,8 +116,8 @@ const deviceButtons = Array.from(
 const devicePreviewImage = document.querySelector(
   ".website-preview-image"
 );
-const deviceOrder = ["laptop", "tablet", "phone"];
-let currentDeviceIndex = 0;
+const deviceOrder = ["phone", "laptop", "tablet"];
+let currentDeviceIndex = 1;
 
 if (devicePreview && deviceSwitcher) {
   deviceButtons.forEach((button) => {
