@@ -25,6 +25,7 @@
       </a>
       <nav class="home-links" aria-label="Primary Navigation">
         <a href="#description">Features</a>
+        <a href="#team">Team</a>
         <a href="{{ url_for('demo') }}">Demo</a>
         <a href="{{ url_for('login') }}">Log in</a>
         <a class="home-signup" href="{{ url_for('signup') }}">Sign up</a>
@@ -80,6 +81,8 @@
         <div class="share-card" aria-hidden="true"><span>Qubrix Notes</span><h3>My first note</h3><p>#Ideas #Writing</p></div>
         <div class="share-copy"><p class="section-kicker">Save and share</p><h2>Keep your ideas ready for what comes next.</h2><p>Save notes to your account, reopen them instantly, and download finished work whenever you need it.</p><a href="{{ url_for('signup') }}">Create a free account</a></div>
       </section>
+
+      {% include "team.html" %}
 
       <footer class="site-footer home-footer"><div><a href="{{ url_for('index') }}">Qubrix Notes</a><span>&copy; 2026 itsu19971223, uSER12157, 123Gamer911</span></div><nav aria-label="Footer navigation"><a href="{{ url_for('demo') }}">Demo</a><a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('signup') }}">Sign up</a></nav></footer>
     </main>
