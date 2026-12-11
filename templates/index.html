@@ -16,16 +16,18 @@
   </head>
   <body class="editor-page">
     <header class="editor-header">
-      <a class="editor-home-link" href="{{ url_for('dashboard') }}">
-        <span aria-hidden="true">&larr;</span>
-        <span>Dashboard</span>
-      </a>
-      <h1 class="editor-title">
-        <img
-          src="{{ url_for('static', filename='images/logo.png') }}"
-          alt="Qubrix Notes"
-        />
-      </h1>
+      <div class="editor-header-left">
+        <h1 class="editor-title">
+          <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Qubrix Notes"
+          />
+        </h1>
+        <a class="editor-home-link" href="{{ url_for('dashboard') }}">
+          <span aria-hidden="true">&larr;</span>
+          <span>Dashboard</span>
+        </a>
+      </div>
       <div class="editor-actions">
         <div class="document-controls">
           <input
