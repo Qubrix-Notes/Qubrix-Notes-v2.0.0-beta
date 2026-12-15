@@ -140,8 +140,11 @@ def init_db():
                 user_id INTEGER NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
                 title TEXT NOT NULL DEFAULT 'Untitled',
                 content TEXT NOT NULL DEFAULT '',
+                editor_mode TEXT NOT NULL DEFAULT 'markdown',
                 updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
+            ALTER TABLE public.documents
+                ADD COLUMN IF NOT EXISTS editor_mode TEXT NOT NULL DEFAULT 'markdown';
             """
         )
         conn.commit()
@@ -256,7 +259,7 @@ def editor():
         if document_id is not None:
             document = conn.execute(
                 """
-                SELECT id, title, content
+                SELECT id, title, content, editor_mode
                 FROM public.documents
                 WHERE id = %s AND user_id = %s
                 """,
@@ -266,6 +269,7 @@ def editor():
             if document is None:
                 flash("That saved file could not be found.")
                 return redirect(url_for("dashboard"))
+            editor_mode = document["editor_mode"] or "markdown"
 
         elif request.args.get("new"):
             document = None
@@ -273,7 +277,7 @@ def editor():
         else:
             document = conn.execute(
                 """
-                SELECT id, title, content
+                SELECT id, title, content, editor_mode
                 FROM public.documents
                 WHERE user_id = %s
                 ORDER BY updated_at DESC, id DESC
@@ -281,6 +285,8 @@ def editor():
                 """,
                 (user["id"],)
             ).fetchone()
+            if document:
+                editor_mode = document["editor_mode"] or "markdown"
     finally:
         conn.close()
 
@@ -310,11 +316,15 @@ def save_document():
     title = data.get("title")
     content = data.get("content")
     document_id = data.get("id")
+    editor_mode = data.get("editor_mode", "markdown")
 
     if not isinstance(title, str) or not isinstance(content, str):
         return jsonify(
             message="Document title and content must be text."
         ), 400
+
+    if editor_mode not in {"word", "markdown", "todo", "list"}:
+        return jsonify(message="Document editor mode is invalid."), 400
 
     title = title.strip() or "Untitled"
 
@@ -330,11 +340,11 @@ def save_document():
             cursor = conn.execute(
                 """
                 INSERT INTO public.documents
-                    (user_id, title, content)
-                VALUES (%s, %s, %s)
+                    (user_id, title, content, editor_mode)
+                VALUES (%s, %s, %s, %s)
                 RETURNING id
                 """,
-                (user["id"], title, content)
+                (user["id"], title, content, editor_mode)
             )
 
             document_id = cursor.fetchone()["id"]
@@ -354,10 +364,11 @@ def save_document():
                 UPDATE public.documents
                 SET title = %s,
                     content = %s,
+                    editor_mode = %s,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = %s AND user_id = %s
                 """,
-                (title, content, document_id, user["id"])
+                (title, content, editor_mode, document_id, user["id"])
             )
 
             if cursor.rowcount == 0:
@@ -393,7 +404,7 @@ def list_documents():
     try:
         documents = conn.execute(
             """
-            SELECT id, title, updated_at
+            SELECT id, title, updated_at, editor_mode
             FROM public.documents
             WHERE user_id = %s
             ORDER BY updated_at DESC, id DESC
@@ -408,6 +419,7 @@ def list_documents():
             {
                 "id": document["id"],
                 "title": document["title"],
+                "editor_mode": document["editor_mode"],
                 "updated_at": document["updated_at"].isoformat() if document["updated_at"] else None
             }
             for document in documents
@@ -428,7 +440,7 @@ def get_document(document_id):
     try:
         document = conn.execute(
             """
-            SELECT id, title, content
+            SELECT id, title, content, editor_mode
             FROM public.documents
             WHERE id = %s AND user_id = %s
             """,
@@ -446,6 +458,7 @@ def get_document(document_id):
         id=document["id"],
         title=document["title"],
         content=document["content"]
+        ,editor_mode=document["editor_mode"]
     )
 
 @app.route("/logout", methods=["POST"])

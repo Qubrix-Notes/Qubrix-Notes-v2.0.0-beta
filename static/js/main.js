@@ -486,6 +486,11 @@ const initializePage = () => {
               return;
             }
 
+            window.location.assign(
+              `/editor?document_id=${encodeURIComponent(savedDocument.id)}`,
+            );
+            return;
+
             button.disabled = true;
             savedDocumentsStatus.textContent = "Opening file...";
             try {
@@ -645,6 +650,7 @@ const initializePage = () => {
               id: mdWriting.dataset.documentId || null,
               title: titleInput.value.trim() || "Untitled",
               content: mdWriting.value,
+              editor_mode: mdWriting.dataset.editorMode || "markdown",
             }),
           });
           const result = await response.json();

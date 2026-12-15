@@ -10,5 +10,9 @@ create table if not exists public.documents (
     user_id bigint not null references public.users(id) on delete cascade,
     title text not null default 'Untitled',
     content text not null default '',
+    editor_mode text not null default 'markdown',
     updated_at timestamptz not null default now()
 );
+
+alter table public.documents
+    add column if not exists editor_mode text not null default 'markdown';
