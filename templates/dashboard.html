@@ -93,6 +93,9 @@
                   </span>
                   <span class="file-open" aria-hidden="true">Open &rarr;</span>
                 </a>
+                <form class="dashboard-delete-form" action="{{ url_for('delete_document', document_id=document.id) }}" method="post" onsubmit="return confirm('Delete this file? This cannot be undone.');">
+                  <button class="dashboard-delete-button" type="submit" aria-label="Delete {{ document.title }}">Delete</button>
+                </form>
               </li>
               {% endfor %}
             </ul>

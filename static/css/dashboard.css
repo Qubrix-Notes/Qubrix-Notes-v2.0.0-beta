@@ -359,8 +359,40 @@
   border-top: 1px solid var(--line);
 }
 
+.dashboard-file-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-delete-form {
+  flex: 0 0 auto;
+  margin: 0 10px 0 0;
+}
+
+.dashboard-delete-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: transparent;
+  color: #aab6c7;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.dashboard-delete-button:hover {
+  border-color: rgba(255, 145, 145, 0.42);
+  background: rgba(150, 52, 52, 0.18);
+  color: #ffc3c3;
+}
+
 .dashboard-file {
   display: flex;
+  min-width: 0;
+  flex: 1;
   align-items: center;
   gap: 16px;
   padding: 16px 10px;

@@ -461,6 +461,31 @@ def get_document(document_id):
         editor_mode=document["editor_mode"]
     )
 
+@app.route("/documents/<int:document_id>/delete", methods=["POST"])
+def delete_document(document_id):
+    user = get_current_user()
+    if user is None:
+        return redirect(url_for("login"))
+
+    conn = get_db_connection()
+    try:
+        result = conn.execute(
+            "DELETE FROM public.documents WHERE id = %s AND user_id = %s",
+            (document_id, user["id"]),
+        )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+    if result.rowcount:
+        flash("File deleted.")
+    else:
+        flash("That file could not be found.")
+    return redirect(url_for("dashboard"))
+
 @app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
