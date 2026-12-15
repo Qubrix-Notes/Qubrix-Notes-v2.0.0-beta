@@ -13,8 +13,10 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}?v=10"
     />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace-tools.css') }}?v=1" />
+    {% if editor_mode == 'word' %}<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />{% endif %}
   </head>
-  <body class="editor-page">
+  <body class="editor-page" data-editor-mode="{{ editor_mode }}">
     <header class="editor-header">
       <div class="editor-header-left">
         <h1 class="editor-title">
@@ -61,7 +63,23 @@
     </aside>
     {% endif %} {% endwith %}
     <main class="editor-workspace">
-      <section class="md-editor-container" aria-label="Markdown editor">
+      <section class="md-editor-container{% if editor_mode in ['todo', 'list'] %} tool-editor-container{% endif %}" aria-label="{{ 'Document editor' if editor_mode == 'word' else 'Markdown editor' }}">
+        {% if editor_mode == 'todo' %}
+        <div class="task-workspace" data-task-mode="todo">
+          <p class="workspace-eyebrow">YOUR TASKS</p><h2>Todo list</h2><p class="workspace-hint">Capture what needs doing, then check it off as you go.</p>
+          <form class="task-add-form"><input class="task-new-input" placeholder="Add a task..." aria-label="New task" required><button type="submit" aria-label="Add task">+</button></form>
+          <ul class="task-items" aria-label="Tasks"></ul><p class="task-empty">No tasks yet. Add one above to get started.</p>
+        </div>
+        {% elif editor_mode == 'list' %}
+        <div class="task-workspace" data-task-mode="checklist">
+          <p class="workspace-eyebrow">STAY ON TRACK</p><h2>Checklist</h2><p class="workspace-hint">Break a plan into small steps and track your progress.</p>
+          <div class="checklist-progress"><span class="checklist-progress-label">0 of 0 complete</span><div><i></i></div></div>
+          <form class="task-add-form"><input class="task-new-input" placeholder="Add a checklist item..." aria-label="New checklist item" required><button type="submit" aria-label="Add checklist item">+</button></form>
+          <ul class="task-items" aria-label="Checklist items"></ul><p class="task-empty">Your checklist is ready. Add your first item.</p>
+        </div>
+        {% elif editor_mode == 'word' %}
+        <div class="document-workspace"><p class="workspace-eyebrow">DOCUMENT</p><div id="quill-toolbar"><span class="ql-formats"><select class="ql-header"><option selected></option><option value="1"></option><option value="2"></option><option value="3"></option></select></span><span class="ql-formats"><button class="ql-bold"></button><button class="ql-italic"></button><button class="ql-underline"></button></span><span class="ql-formats"><button class="ql-list" value="ordered"></button><button class="ql-list" value="bullet"></button><button class="ql-blockquote"></button></span><span class="ql-formats"><button class="ql-link"></button><button class="ql-clean"></button></span></div><div id="quill-editor"></div></div>
+        {% endif %}
         <div class="input-intface">
           <textarea
             id="markdown-input"
@@ -80,6 +98,11 @@
       <span>Qubrix Notes</span>
       <span>&copy; 2026 itsu19971223, uSER12157, 123Gamer911</span>
     </footer>
+    <script
+      {% if editor_mode == 'word' %}src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"{% else %}src="{{ url_for('static', filename='js/workspace-tools.js') }}?v=1"{% endif %}
+      defer
+    ></script>
+    {% if editor_mode == 'word' %}<script src="{{ url_for('static', filename='js/workspace-tools.js') }}?v=1" defer></script>{% endif %}
     <script
       src="{{ url_for('static', filename='js/main.js') }}?v=10"
       defer
