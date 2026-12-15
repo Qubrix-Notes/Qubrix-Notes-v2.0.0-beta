@@ -213,7 +213,7 @@ def dashboard():
         try:
             documents = conn.execute(
                 """
-                SELECT id, title, updated_at
+                SELECT id, title, updated_at, editor_mode
                 FROM public.documents
                 WHERE user_id = %s
                 ORDER BY updated_at DESC, id DESC
@@ -250,7 +250,7 @@ def editor():
 
     document_id = request.args.get("document_id", type=int)
     editor_mode = request.args.get("mode", "markdown").lower()
-    if editor_mode not in {"word", "markdown", "todo", "list"}:
+    if not isinstance(editor_mode, str) or editor_mode not in {"word", "markdown", "todo", "list"}:
         editor_mode = "markdown"
 
     conn = get_db_connection()
@@ -457,8 +457,8 @@ def get_document(document_id):
     return jsonify(
         id=document["id"],
         title=document["title"],
-        content=document["content"]
-        ,editor_mode=document["editor_mode"]
+        content=document["content"],
+        editor_mode=document["editor_mode"]
     )
 
 @app.route("/logout", methods=["POST"])

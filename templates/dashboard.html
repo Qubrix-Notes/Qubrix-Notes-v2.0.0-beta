@@ -84,7 +84,7 @@
                   class="dashboard-file"
                   href="{{ url_for('editor', document_id=document.id) }}"
                 >
-                  <span class="file-icon" aria-hidden="true">.md</span>
+                  <span class="file-icon" aria-hidden="true">{% if document.editor_mode == 'todo' %}.todo{% elif document.editor_mode == 'list' %}.list{% elif document.editor_mode == 'word' %}.txt{% else %}.md{% endif %}</span>
                   <span class="file-info">
                     <strong>{{ document.title }}</strong>
                     <small

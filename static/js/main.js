@@ -478,7 +478,7 @@ const initializePage = () => {
             : `Updated ${formatRelativeTime(updatedAt)}`;
           button.append(title, updated);
 
-          button.addEventListener("click", async () => {
+          button.addEventListener("click", () => {
             if (
               mdWriting?.dataset.dirty === "true" &&
               !window.confirm("Discard unsaved changes and open this file?")
@@ -489,46 +489,6 @@ const initializePage = () => {
             window.location.assign(
               `/editor?document_id=${encodeURIComponent(savedDocument.id)}`,
             );
-            return;
-
-            button.disabled = true;
-            savedDocumentsStatus.textContent = "Opening file...";
-            try {
-              const documentResponse = await fetch(
-                `/documents/${encodeURIComponent(savedDocument.id)}`,
-              );
-              const openedDocument = await documentResponse.json();
-              if (!documentResponse.ok) {
-                throw new Error(
-                  openedDocument.message ||
-                    `Could not open file (HTTP ${documentResponse.status}).`,
-                );
-              }
-
-              const markdownInput = document.getElementById("markdown-input");
-              const titleInput = document.getElementById("doc-title");
-              const readingInterface =
-                document.querySelector(".reading-interface");
-              if (!markdownInput || !titleInput || !readingInterface) {
-                throw new Error("The editor is not available.");
-              }
-
-              markdownInput.value = openedDocument.content;
-              markdownInput.dataset.documentId = String(openedDocument.id);
-              markdownInput.dataset.dirty = "false";
-              titleInput.value = openedDocument.title;
-              readingInterface.innerHTML = convMd(openedDocument.content);
-              const saveStatus = document.getElementById("save-status");
-              if (saveStatus) saveStatus.textContent = "Opened";
-              closeProfileMenu();
-              profileToggle.focus();
-            } catch (error) {
-              console.error("Could not open saved document:", error);
-              savedDocumentsStatus.textContent =
-                error.message || "Could not open saved file.";
-            } finally {
-              button.disabled = false;
-            }
           });
 
           item.appendChild(button);
