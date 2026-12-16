@@ -11,7 +11,7 @@
     <title>Settings - Qubrix Notes</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/settings.css') }}"
+      href="{{ url_for('static', filename='css/settings.css') }}?v=1"
     />
   </head>
   <body id="main-body-settings">
@@ -23,6 +23,39 @@
     </header>
 
     <main id="settings" class="settings-container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <aside class="settings-notices" role="status">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </aside>
+        {% endif %}
+      {% endwith %}
+
+      <section class="settings-group account-group">
+        <h2>Account</h2>
+        <form class="account-form" action="{{ url_for('update_account') }}" method="post">
+          <label class="account-field" for="account-name">
+            <span>Name</span>
+            <input id="account-name" type="text" name="name" value="{{ current_user.name }}" autocomplete="name" required />
+          </label>
+          <label class="account-field" for="account-email">
+            <span>Email</span>
+            <input id="account-email" type="email" name="email" value="{{ current_user.email }}" autocomplete="email" required />
+          </label>
+          <p class="account-password-hint">Leave password fields blank to keep your current password.</p>
+          <label class="account-field" for="current-password">
+            <span>Current password</span>
+            <input id="current-password" type="password" name="current_password" autocomplete="current-password" />
+          </label>
+          <label class="account-field" for="new-password">
+            <span>New password</span>
+            <input id="new-password" type="password" name="new_password" autocomplete="new-password" />
+          </label>
+          <button type="submit" class="btn btn-secondary">Save Account</button>
+        </form>
+      </section>
       <section class="settings-group">
         <h2>Appearance</h2>
 
@@ -176,7 +209,7 @@
     <output id="toast" class="toast" aria-live="polite">Settings saved</output>
 
     <script
-      src="{{ url_for('static', filename='js/main.js') }}?v=4"
+      src="{{ url_for('static', filename='js/main.js') }}?v=5"
       defer
     ></script>
     <script

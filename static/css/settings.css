@@ -418,3 +418,43 @@ body.dark-theme .toast {
   background: #17243a;
   color: #dfe6ef;
 }
+
+.account-form {
+  display: grid;
+  max-width: 560px;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.account-field {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.account-field input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.account-field input:focus {
+  border-color: var(--accent-blue);
+  outline: 2px solid rgba(169, 190, 223, 0.14);
+  outline-offset: 1px;
+}
+
+.account-password-hint,
+.settings-notices {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.account-form .btn {
+  justify-self: start;
+}

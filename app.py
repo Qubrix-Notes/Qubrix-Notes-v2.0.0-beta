@@ -236,10 +236,11 @@ def demo():
 
 @app.route("/settings")
 def settings():
-    if get_current_user() is None:
+    user = get_current_user()
+    if user is None:
         return redirect(url_for("login"))
 
-    return render_template("settings.html")
+    return render_template("settings.html", current_user=user)
 
 @app.route("/editor")
 def editor():
@@ -512,7 +513,7 @@ def update_account():
 
     if not name or not email:
         flash("Name and email are required.")
-        return redirect(url_for("editor"))
+        return redirect(url_for("settings"))
 
     conn = get_db_connection()
 
@@ -536,7 +537,7 @@ def update_account():
                 current_password
             ):
                 flash("Enter your current password to change your password.")
-                return redirect(url_for("editor"))
+                return redirect(url_for("settings"))
 
             conn.execute(
                 """
@@ -573,7 +574,7 @@ def update_account():
     except IntegrityError:
         conn.rollback()
         flash("That email address is already in use.")
-        return redirect(url_for("editor"))
+        return redirect(url_for("settings"))
 
     except Exception:
         conn.rollback()
@@ -583,7 +584,7 @@ def update_account():
         conn.close()
 
     flash("Your account has been updated.")
-    return redirect(url_for("editor"))
+    return redirect(url_for("settings"))
 
 @app.route("/account/delete", methods=["POST"])
 def delete_account():

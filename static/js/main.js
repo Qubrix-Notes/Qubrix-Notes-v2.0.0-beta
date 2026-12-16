@@ -607,7 +607,9 @@ const initializePage = () => {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              id: mdWriting.dataset.documentId || null,
+              id: mdWriting.dataset.documentId
+                ? Number(mdWriting.dataset.documentId)
+                : null,
               title: titleInput.value.trim() || "Untitled",
               content: mdWriting.value,
               editor_mode: mdWriting.dataset.editorMode || "markdown",
