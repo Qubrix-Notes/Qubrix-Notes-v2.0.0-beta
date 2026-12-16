@@ -39,7 +39,6 @@ if ("IntersectionObserver" in window) {
   );
 }
 
-// Update the URL and account offer while scrolling.
 const offer = document.querySelector(".scroll-offer");
 const offerClose = document.querySelector(".offer-close");
 let offerDismissed = false;
