@@ -351,6 +351,13 @@ def save_document():
 
         else:
             if (
+                isinstance(document_id, str)
+                and document_id.isascii()
+                and document_id.isdecimal()
+            ):
+                document_id = int(document_id)
+
+            if (
                 isinstance(document_id, bool)
                 or not isinstance(document_id, int)
                 or document_id < 1
