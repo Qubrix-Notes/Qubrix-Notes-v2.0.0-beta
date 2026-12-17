@@ -590,6 +590,18 @@ const initializePage = () => {
     const saveStatus = document.getElementById("save-status");
     const downloadFormat = document.getElementById("download-format");
     const downloadButton = document.getElementById("download-doc-btn");
+    const settingsKey = "qubrix-settings";
+    const readAutoSave = () => {
+      try {
+        const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+        return settings.autoSave !== false;
+      } catch {
+        return true;
+      }
+    };
+    let autoSaveTimer;
+    let saveInProgress = false;
+    let saveQueued = false;
 
     if (titleInput) {
       titleInput.addEventListener("input", () => {
@@ -598,9 +610,15 @@ const initializePage = () => {
     }
 
     if (titleInput && saveButton && saveStatus) {
-      saveButton.addEventListener("click", async () => {
+      const saveDocument = async (isAutoSave = false) => {
+        if (saveInProgress) {
+          saveQueued = true;
+          return;
+        }
+        if (isAutoSave && !readAutoSave()) return;
+        saveInProgress = true;
         saveButton.disabled = true;
-        saveStatus.textContent = "Saving...";
+        saveStatus.textContent = isAutoSave ? "Auto-saving..." : "Saving...";
 
         try {
           const response = await fetch("/documents", {
@@ -625,14 +643,29 @@ const initializePage = () => {
           mdWriting.dataset.documentId = String(result.id);
           mdWriting.dataset.dirty = "false";
           titleInput.value = result.title;
-          saveStatus.textContent = "Saved";
+          saveStatus.textContent = isAutoSave ? "Auto-saved" : "Saved";
         } catch (error) {
           console.error("Could not save document:", error);
           saveStatus.textContent = error.message || "Could not save document.";
         } finally {
+          saveInProgress = false;
           saveButton.disabled = false;
+          if (saveQueued) {
+            saveQueued = false;
+            saveDocument(readAutoSave());
+          }
         }
-      });
+      };
+
+      const queueAutoSave = () => {
+        window.clearTimeout(autoSaveTimer);
+        if (!readAutoSave()) return;
+        autoSaveTimer = window.setTimeout(() => saveDocument(true), 900);
+      };
+
+      mdWriting.addEventListener("input", queueAutoSave);
+      titleInput.addEventListener("input", queueAutoSave);
+      saveButton.addEventListener("click", () => saveDocument(false));
     }
 
     if (titleInput && downloadFormat && downloadButton) {
