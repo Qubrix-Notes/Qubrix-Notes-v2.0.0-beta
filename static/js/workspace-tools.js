@@ -7,7 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     let tasks = [];
     try {
       const saved = JSON.parse(source.value || "[]");
-      if (Array.isArray(saved)) tasks = saved;
+      if (Array.isArray(saved)) {
+        tasks = saved
+          .filter((task) => task && typeof task.text === "string")
+          .map((task) => ({ text: task.text, done: Boolean(task.done) }));
+      }
     } catch {
       tasks = source.value.split("\n").filter(Boolean).map((text) => ({ text, done: false }));
     }
@@ -29,7 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
         text.textContent = task.text;
         label.append(checkbox, text);
         const remove = document.createElement("button");
-        remove.type = "button"; remove.className = "task-remove"; remove.setAttribute("aria-label", `Remove ${task.text}`); remove.textContent = "×";
+        remove.type = "button";
+        remove.className = "task-remove";
+        remove.setAttribute("aria-label", `Remove ${task.text}`);
+        remove.textContent = "×";
         remove.addEventListener("click", () => { tasks.splice(index, 1); render(); });
         item.append(label, remove); list.append(item);
       });
