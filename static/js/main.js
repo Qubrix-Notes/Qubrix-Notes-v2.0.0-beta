@@ -584,6 +584,11 @@ const initializePage = () => {
     const saveStatus = document.getElementById("save-status");
     const downloadFormat = document.getElementById("download-format");
     const downloadButton = document.getElementById("download-doc-btn");
+    let savedContentSnapshot = mdWriting.value;
+    let savedTitleSnapshot = titleInput?.value.trim() || "Untitled";
+    const hasUnsavedChanges = () =>
+      mdWriting.value !== savedContentSnapshot ||
+      (titleInput?.value.trim() || "Untitled") !== savedTitleSnapshot;
     let saveInProgress = false;
 
     if (titleInput) {
@@ -622,6 +627,8 @@ const initializePage = () => {
           }
 
           mdWriting.dataset.documentId = String(result.id);
+          savedContentSnapshot = savedContent;
+          savedTitleSnapshot = savedTitle;
           const contentChanged = mdWriting.value !== savedContent;
           const titleChanged = (titleInput.value.trim() || "Untitled") !== savedTitle;
           if (!titleChanged) titleInput.value = result.title;
@@ -644,12 +651,16 @@ const initializePage = () => {
       let pendingExit = null;
 
       window.requestEditorExit = (continueExit) => {
-        if (mdWriting.dataset.dirty !== "true") {
+        if (!hasUnsavedChanges()) {
           continueExit();
           return;
         }
         pendingExit = continueExit;
-        if (discardDialog && !discardDialog.open) discardDialog.showModal();
+        if (discardDialog?.showModal) {
+          if (!discardDialog.open) discardDialog.showModal();
+        } else if (window.confirm("Discard Changes? Choose OK to discard your changes, or Cancel to stay and save them manually.")) {
+          discardChangesButton?.click();
+        }
       };
 
       saveChangesButton?.addEventListener("click", async () => {
@@ -674,9 +685,16 @@ const initializePage = () => {
         if (event.target === discardDialog) discardDialog.close();
       });
 
+      const dashboardLink = document.querySelector(".editor-home-link");
+      dashboardLink?.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.requestEditorExit(() => window.location.assign(dashboardLink.href));
+      }, true);
+
       document.addEventListener("click", (event) => {
         const link = event.target.closest("a[href]");
-        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+        if (!link || link === dashboardLink || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
         const destination = new URL(link.href, window.location.href);
         if (destination.origin !== window.location.origin) return;
         event.preventDefault();
@@ -691,9 +709,16 @@ const initializePage = () => {
       }, true);
 
       window.addEventListener("beforeunload", (event) => {
-        if (mdWriting.dataset.dirty !== "true") return;
+        if (!hasUnsavedChanges()) return;
         event.preventDefault();
         event.returnValue = "";
+      });
+
+      window.history.pushState({ qubrixEditorGuard: true }, "", window.location.href);
+      window.addEventListener("popstate", () => {
+        if (!hasUnsavedChanges()) return;
+        window.history.pushState({ qubrixEditorGuard: true }, "", window.location.href);
+        window.requestEditorExit(() => window.history.back());
       });
 
       saveButton.addEventListener("click", saveDocument);
