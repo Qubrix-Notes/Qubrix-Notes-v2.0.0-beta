@@ -612,7 +612,7 @@ const initializePage = () => {
     if (titleInput && saveButton && saveStatus) {
       const saveDocument = async (isAutoSave = false) => {
         if (saveInProgress) {
-          saveQueued = true;
+          saveQueued = saveQueued || isAutoSave;
           return;
         }
         if (isAutoSave && !readAutoSave()) return;
@@ -652,7 +652,7 @@ const initializePage = () => {
           saveButton.disabled = false;
           if (saveQueued) {
             saveQueued = false;
-            saveDocument(readAutoSave());
+            if (readAutoSave()) saveDocument(true);
           }
         }
       };
@@ -664,7 +664,9 @@ const initializePage = () => {
       };
 
       mdWriting.addEventListener("input", queueAutoSave);
+      mdWriting.addEventListener("change", queueAutoSave);
       titleInput.addEventListener("input", queueAutoSave);
+      titleInput.addEventListener("change", queueAutoSave);
       saveButton.addEventListener("click", () => saveDocument(false));
     }
 
