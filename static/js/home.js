@@ -11,7 +11,7 @@ panels.forEach((panel) => {
   panel.classList.remove("is-active", "is-exiting");
   panel.classList.add("is-visible");
 });
-
+//ss
 const revealSections = document.querySelectorAll(
   ".home-card > .reveal-section"
 );
