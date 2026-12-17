@@ -4,7 +4,6 @@ const DEFAULT_SETTINGS = Object.freeze({
   theme: "system",
   fontFamily: "monospace",
   fontSize: 16,
-  autoSave: true,
   spellcheck: true,
   syncScroll: true,
 });

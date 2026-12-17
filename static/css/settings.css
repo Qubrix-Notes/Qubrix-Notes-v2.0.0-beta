@@ -249,7 +249,7 @@ input.number-input {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: #e5e7eb;
+  background-color: #9ca3af;
   transition: 0.2s;
   border-radius: 999px;
 }
@@ -267,7 +267,7 @@ input.number-input {
 }
 
 input:checked + .slider {
-  background-color: var(--accent-blue);
+  background-color: #22c55e;
 }
 
 input:checked + .slider:before {
@@ -410,7 +410,11 @@ body.dark-theme .btn-danger:hover {
 }
 
 body.dark-theme .slider {
-  background: #263650;
+  background: #6b7280;
+}
+
+body.dark-theme input:checked + .slider {
+  background: #22c55e;
 }
 
 body.dark-theme .toast {

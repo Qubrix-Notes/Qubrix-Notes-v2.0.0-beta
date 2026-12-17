@@ -386,6 +386,7 @@ const downloadFile = (content, filename, mimeType) => {
 };
 
 const initializePage = () => {
+  window.requestEditorExit = window.requestEditorExit || ((continueExit) => continueExit());
   const profileMenu = document.querySelector("[data-profile-menu]");
   const profileToggle = document.querySelector("[data-profile-toggle]");
   const profileDropdown = document.getElementById("profile-dropdown");
@@ -479,16 +480,9 @@ const initializePage = () => {
           button.append(title, updated);
 
           button.addEventListener("click", () => {
-            if (
-              mdWriting?.dataset.dirty === "true" &&
-              !window.confirm("Discard unsaved changes and open this file?")
-            ) {
-              return;
-            }
-
-            window.location.assign(
+            window.requestEditorExit(() => window.location.assign(
               `/editor?document_id=${encodeURIComponent(savedDocument.id)}`,
-            );
+            ));
           });
 
           item.appendChild(button);
@@ -590,18 +584,7 @@ const initializePage = () => {
     const saveStatus = document.getElementById("save-status");
     const downloadFormat = document.getElementById("download-format");
     const downloadButton = document.getElementById("download-doc-btn");
-    const settingsKey = "qubrix-settings";
-    const readAutoSave = () => {
-      try {
-        const settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
-        return settings.autoSave !== false;
-      } catch {
-        return true;
-      }
-    };
-    let autoSaveTimer;
     let saveInProgress = false;
-    let saveQueued = false;
 
     if (titleInput) {
       titleInput.addEventListener("input", () => {
@@ -610,15 +593,13 @@ const initializePage = () => {
     }
 
     if (titleInput && saveButton && saveStatus) {
-      const saveDocument = async (isAutoSave = false) => {
-        if (saveInProgress) {
-          saveQueued = saveQueued || isAutoSave;
-          return;
-        }
-        if (isAutoSave && !readAutoSave()) return;
+      const saveDocument = async () => {
+        if (saveInProgress) return false;
         saveInProgress = true;
         saveButton.disabled = true;
-        saveStatus.textContent = isAutoSave ? "Auto-saving..." : "Saving...";
+        saveStatus.textContent = "Saving...";
+        const savedTitle = titleInput.value.trim() || "Untitled";
+        const savedContent = mdWriting.value;
 
         try {
           const response = await fetch("/documents", {
@@ -628,8 +609,8 @@ const initializePage = () => {
               id: mdWriting.dataset.documentId
                 ? Number(mdWriting.dataset.documentId)
                 : null,
-              title: titleInput.value.trim() || "Untitled",
-              content: mdWriting.value,
+              title: savedTitle,
+              content: savedContent,
               editor_mode: mdWriting.dataset.editorMode || "markdown",
             }),
           });
@@ -641,33 +622,81 @@ const initializePage = () => {
           }
 
           mdWriting.dataset.documentId = String(result.id);
-          mdWriting.dataset.dirty = "false";
-          titleInput.value = result.title;
-          saveStatus.textContent = isAutoSave ? "Auto-saved" : "Saved";
+          const contentChanged = mdWriting.value !== savedContent;
+          const titleChanged = (titleInput.value.trim() || "Untitled") !== savedTitle;
+          if (!titleChanged) titleInput.value = result.title;
+          mdWriting.dataset.dirty = contentChanged || titleChanged ? "true" : "false";
+          saveStatus.textContent = "Saved";
+          return mdWriting.dataset.dirty !== "true";
         } catch (error) {
           console.error("Could not save document:", error);
           saveStatus.textContent = error.message || "Could not save document.";
+          return false;
         } finally {
           saveInProgress = false;
           saveButton.disabled = false;
-          if (saveQueued) {
-            saveQueued = false;
-            if (readAutoSave()) saveDocument(true);
-          }
         }
       };
 
-      const queueAutoSave = () => {
-        window.clearTimeout(autoSaveTimer);
-        if (!readAutoSave()) return;
-        autoSaveTimer = window.setTimeout(() => saveDocument(true), 900);
+      const discardDialog = document.getElementById("discard-changes-dialog");
+      const saveChangesButton = document.getElementById("save-changes-btn");
+      const discardChangesButton = document.getElementById("discard-changes-btn");
+      let pendingExit = null;
+
+      window.requestEditorExit = (continueExit) => {
+        if (mdWriting.dataset.dirty !== "true") {
+          continueExit();
+          return;
+        }
+        pendingExit = continueExit;
+        if (discardDialog && !discardDialog.open) discardDialog.showModal();
       };
 
-      mdWriting.addEventListener("input", queueAutoSave);
-      mdWriting.addEventListener("change", queueAutoSave);
-      titleInput.addEventListener("input", queueAutoSave);
-      titleInput.addEventListener("change", queueAutoSave);
-      saveButton.addEventListener("click", () => saveDocument(false));
+      saveChangesButton?.addEventListener("click", async () => {
+        const saved = await saveDocument();
+        if (saved && pendingExit) {
+          const continueExit = pendingExit;
+          pendingExit = null;
+          discardDialog.close();
+          continueExit();
+        }
+      });
+
+      discardChangesButton?.addEventListener("click", () => {
+        mdWriting.dataset.dirty = "false";
+        const continueExit = pendingExit;
+        pendingExit = null;
+        discardDialog.close();
+        continueExit?.();
+      });
+
+      discardDialog?.addEventListener("click", (event) => {
+        if (event.target === discardDialog) discardDialog.close();
+      });
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href]");
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute("download")) return;
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin) return;
+        event.preventDefault();
+        window.requestEditorExit(() => window.location.assign(destination.href));
+      }, true);
+
+      document.addEventListener("submit", (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.hasAttribute("action")) return;
+        event.preventDefault();
+        window.requestEditorExit(() => form.submit());
+      }, true);
+
+      window.addEventListener("beforeunload", (event) => {
+        if (mdWriting.dataset.dirty !== "true") return;
+        event.preventDefault();
+        event.returnValue = "";
+      });
+
+      saveButton.addEventListener("click", saveDocument);
     }
 
     if (titleInput && downloadFormat && downloadButton) {

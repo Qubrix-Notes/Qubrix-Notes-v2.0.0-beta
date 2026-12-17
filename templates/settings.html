@@ -11,7 +11,7 @@
     <title>Settings - Qubrix Notes</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='css/settings.css') }}?v=1"
+      href="{{ url_for('static', filename='css/settings.css') }}?v=2"
     />
   </head>
   <body id="main-body-settings">
@@ -113,24 +113,6 @@
 
       <section class="settings-group">
         <h2>Editor & Markdown</h2>
-
-        <section class="setting-item" aria-labelledby="auto-save-heading">
-          <header class="setting-info">
-            <h3 id="auto-save-heading">Auto Save</h3>
-            <p class="setting-desc">Save changes automatically while you write.</p>
-          </header>
-          <label class="toggle-switch">
-            <input
-              type="checkbox"
-              id="auto-save"
-              class="setting-control"
-              data-setting="autoSave"
-              aria-labelledby="auto-save-heading"
-              checked
-            />
-            <span class="slider"></span>
-          </label>
-        </section>
 
         <section class="setting-item" aria-labelledby="spellcheck-heading">
           <header class="setting-info">
