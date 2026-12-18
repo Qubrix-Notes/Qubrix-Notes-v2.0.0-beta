@@ -685,18 +685,27 @@ def document_collaborators(document_id):
         permission = data.get("permission", "edit")
         if not isinstance(email, str) or not email.strip() or len(email) > 254:
             return jsonify(message="Enter a valid email address."), 400
-        email = email.strip().lower()
+        requested_email = email.strip()
+        email = requested_email.lower()
         if not isinstance(permission, str) or permission not in {"view", "edit"}:
             return jsonify(message="Choose view or edit permission."), 400
 
         collaborator = conn.execute(
-            "SELECT id, name, email FROM public.users WHERE lower(email) = %s",
-            (email,),
+            """
+            SELECT id, name, email
+            FROM public.users
+            WHERE lower(email) = %s
+            ORDER BY (email = %s) DESC, id
+            LIMIT 1
+            """,
+            (email, requested_email),
         ).fetchone()
         if collaborator is None:
             return jsonify(message="That email is not registered with Qubrix Notes yet."), 404
         if collaborator["id"] == user["id"]:
-            return jsonify(message="You already own this document."), 400
+            return jsonify(
+                message="That email belongs to the account you're signed in with. Enter the collaborator's email."
+            ), 400
 
         conn.execute(
             """
