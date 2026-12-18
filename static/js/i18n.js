@@ -10,6 +10,13 @@
   });
   const langKey = "qubrix-language";
   let language = localStorage.getItem(langKey) || "en";
+  const demoInput = document.querySelector("textarea[data-demo-starter]");
+  const englishDemoStarter = demoInput?.value.trim() || "";
+  const applyDemoStarter = () => {
+    if (!demoInput || demoInput.dataset.demoEdited === "true") return;
+    demoInput.value = language === "en" ? englishDemoStarter : window.QUBRIX_DEMO_STARTERS?.[language] || englishDemoStarter;
+  };
+  demoInput?.addEventListener("input", () => { demoInput.dataset.demoEdited = "true"; });
   const translate = (value) => {
     const clean = value.trim();
     const base = Object.entries(dictionaries).reduce((found, [, dictionary]) => found || Object.keys(dictionary).find((key) => dictionary[key] === clean), null) || clean;
@@ -38,7 +45,7 @@
     document.querySelectorAll("[placeholder],[aria-label],[title],img[alt]").forEach((el) => ["placeholder","aria-label","title","alt"].forEach((attr) => { if (el.hasAttribute(attr)) { const translated = translate(el.getAttribute(attr)); if (translated !== el.getAttribute(attr)) el.setAttribute(attr, translated); } }));
   };
   window.qubrixTranslate = translate;
-  window.qubrixSetLanguage = (next) => { language = next; localStorage.setItem(langKey, next); translatePage(); };
+  window.qubrixSetLanguage = (next) => { language = next; localStorage.setItem(langKey, next); applyDemoStarter(); translatePage(); };
   const languageSelect = document.getElementById("language-select") || document.getElementById("signup-language");
   if (languageSelect) {
     languageSelect.value = language;
@@ -56,6 +63,7 @@
     });
     updateToggleLabel();
   }
+  applyDemoStarter();
   translatePage();
   new MutationObserver(() => translatePage()).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "alt"] });
 })();
