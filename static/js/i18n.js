@@ -14,7 +14,7 @@
     const clean = value.trim();
     const base = Object.entries(dictionaries).reduce((found, [, dictionary]) => found || Object.keys(dictionary).find((key) => dictionary[key] === clean), null) || clean;
     const dictionary = dictionaries[language] || {};
-    if (/^Welcome back, .+\.$/.test(base)) return language === "ja" ? `おかえりなさい、${base.slice(14)}` : language === "ta" ? `மீண்டும் வருக, ${base.slice(14)}` : base;
+    if (/^Welcome back, .+\.$/.test(base)) return language === "ja" ? `おかえりなさい、${base.slice(14, -1)}さん。` : language === "ta" ? `மீண்டும் வருக, ${base.slice(14)}` : base;
     const edited = base.match(/^Edited (\d+) (minute|minutes|hour|hours|day|days|month|months|year|years) ago$/);
     if (edited) {
       const [, count, unit] = edited;
@@ -43,6 +43,18 @@
   if (languageSelect) {
     languageSelect.value = language;
     languageSelect.addEventListener("change", () => window.qubrixSetLanguage(languageSelect.value));
+  }
+  const homeLanguageToggle = document.getElementById("home-language-toggle");
+  if (homeLanguageToggle) {
+    const availableLanguages = ["en", "ja", "ta"];
+    const languageCodes = { en: "EN", ja: "JA", ta: "TA" };
+    const updateToggleLabel = () => { homeLanguageToggle.textContent = languageCodes[language] || "EN"; };
+    homeLanguageToggle.addEventListener("click", () => {
+      const currentIndex = availableLanguages.indexOf(language);
+      window.qubrixSetLanguage(availableLanguages[(currentIndex + 1) % availableLanguages.length]);
+      updateToggleLabel();
+    });
+    updateToggleLabel();
   }
   translatePage();
   new MutationObserver(() => translatePage()).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "alt"] });

@@ -10,6 +10,8 @@ html.home-scroll-page { scroll-behavior: smooth; scroll-snap-type: y proximity; 
 .home-links { display: flex; align-items: center; gap: 4px; }
 .home-links a { display: inline-flex; min-height: 34px; align-items: center; padding: 0 12px; color: #edf1f7; font-size: .88rem; font-weight: 600; text-decoration: none; }
 .home-links .home-signup { border: 1px solid #fff; border-radius: 999px; background: #fff; color: var(--navy); }
+.home-links .home-language-toggle { display: inline-flex; min-width: 42px; min-height: 34px; align-items: center; justify-content: center; margin-left: 5px; padding: 0 10px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: transparent; color: #edf1f7; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.home-links .home-language-toggle:hover { background: rgba(255,255,255,.12); }
 .home-card { width: 100%; }
 .home-hero, .focus-section, .features, .share-section, .team-section, .home-footer { scroll-snap-align: start; }
 
