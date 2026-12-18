@@ -607,7 +607,6 @@ const initializePage = () => {
       mdWriting.dataset.documentVersion = remoteDocument.updated_at || mdWriting.dataset.documentVersion;
       mdWriting.dataset.dirty = "false";
       updatePreview();
-      if (saveStatus) saveStatus.textContent = "Live update received.";
       document.dispatchEvent(new CustomEvent("qubrix:remote-document", { detail: remoteDocument }));
       return true;
     };
