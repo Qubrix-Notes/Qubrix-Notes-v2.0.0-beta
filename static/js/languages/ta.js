@@ -1,7 +1,7 @@
 window.QUBRIX_LOCALES = window.QUBRIX_LOCALES || {};
 window.QUBRIX_LOCALES.ta = {
       "Language": "மொழி", "Change language": "மொழியை மாற்று", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
-      "Features": "அம்சங்கள்", "Team": "குழு", "Demo": "செயல்விளக்கம்", "Log in": "உள்நுழை", "Sign up": "பதிவு செய்",
+      "Features": "அம்சங்கள்", "Team": "குழு", "Demo": "செயல்விளக்கம்", "Qubrix Notes Demo": "Qubrix Notes செயல்விளக்கம்", "Markdown editor": "Markdown திருத்தி", "Write your Markdown": "உங்கள் Markdown-ஐ எழுதுங்கள்", "Log in": "உள்நுழை", "Sign up": "பதிவு செய்",
       "A distraction-free writing space": "கவனச்சிதறல் இல்லாத எழுத்திடம்", "Turn clear thoughts into": "தெளிவான எண்ணங்களை", "finished notes.": "முழுமையான குறிப்புகளாக்குங்கள்.",
       "Write in Markdown, Word, todo, or list format while everything you need stays close and the clutter stays away.": "Markdown, Word, Todo அல்லது பட்டியல் வடிவில் எழுதுங்கள். தேவையானவை அருகில், தேவையற்றவை விலகி இருக்கும்.", "Get started": "தொடங்குங்கள்", "Try the demo": "செயல்விளக்கத்தை முயலுங்கள்",
       "Deep work": "ஆழ்ந்த கவனம்", "Turn down the noise.": "இரைச்சலைக் குறைத்து,", "Turn up your mind.": "சிந்தனையை உயர்த்துங்கள்.", "Keep documents, previews, checklists, and ideas in one calm workspace.": "ஆவணங்கள், முன்னோட்டங்கள், சரிபார்ப்புப் பட்டியல்கள் மற்றும் எண்ணங்களை ஒரே அமைதியான பணியிடத்தில் வைத்திருங்கள்.",

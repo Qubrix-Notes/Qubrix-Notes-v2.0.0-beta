@@ -2218,3 +2218,53 @@ body.dark-theme .discard-doc-button {
 body.dark-theme .discard-doc-button:hover {
   background: #334155;
 }
+
+.editor-page .demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editor-page .demo-actions a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid rgba(223, 230, 239, 0.55);
+  border-radius: 8px;
+  background: #17243a;
+  color: #f7f7f2;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.editor-page .demo-actions a:last-child {
+  border-color: #f7f7f2;
+  background: #f7f7f2;
+  color: #0d1625;
+}
+
+.editor-page .demo-actions a:hover {
+  border-color: #a9bedf;
+  background: #263852;
+}
+
+.editor-page .demo-actions a:last-child:hover {
+  background: #dfe6ef;
+}
+
+@media (max-width: 600px) {
+  .editor-page .editor-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .editor-page .demo-actions {
+    margin-left: auto;
+  }
+}
