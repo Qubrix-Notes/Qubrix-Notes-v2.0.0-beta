@@ -59,6 +59,18 @@
       <section class="settings-group">
         <h2>Appearance</h2>
 
+        <section class="setting-item" aria-labelledby="language-heading">
+          <header class="setting-info">
+            <h3 id="language-heading">Language</h3>
+            <p class="setting-desc">Choose the language used across the app.</p>
+          </header>
+          <select id="language-select" class="setting-control" aria-labelledby="language-heading">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+        </section>
+
         <section class="setting-item" aria-labelledby="theme-select-heading">
           <header class="setting-info">
             <h3 id="theme-select-heading">Colour Theme</h3>
@@ -198,5 +210,8 @@
       src="{{ url_for('static', filename='js/settings.js') }}"
       defer
     ></script>
+      <script src="{{ url_for('static', filename='js/languages/ja.js') }}?v=1"></script>
+      <script src="{{ url_for('static', filename='js/languages/ta.js') }}?v=1"></script>
+      <script src="{{ url_for('static', filename='js/i18n.js') }}?v=1"></script>
   </body>
 </html>

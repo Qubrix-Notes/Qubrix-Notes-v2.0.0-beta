@@ -56,7 +56,8 @@
   gap: 13px;
 }
 
-.auth-page input {
+.auth-page input,
+.auth-page select {
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
@@ -65,6 +66,13 @@
   background: var(--canvas);
   outline: none;
   transition: border-color 150ms ease;
+}
+
+.signup-language-label {
+  margin-bottom: -9px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .auth-page input:focus {
