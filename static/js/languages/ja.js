@@ -1,7 +1,7 @@
 window.QUBRIX_LOCALES = window.QUBRIX_LOCALES || {};
 window.QUBRIX_LOCALES.ja = {
       "Language": "言語", "Change language": "言語を変更", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
-      "Features": "機能", "Team": "チーム", "Demo": "デモ", "Qubrix Notes Demo": "Qubrix Notes デモ", "Markdown editor": "Markdownエディター", "Write your Markdown": "Markdownを入力", "Log in": "ログイン", "Sign up": "登録",
+      "Features": "機能", "Team": "チーム", "Demo": "デモ", "Qubrix Notes Demo": "Qubrix Notes デモ", "Markdown editor": "Markdownエディター", "Write your Markdown": "Markdownを入力", "Log in": "ログイン", "Sign up": "登録", "Shared with you": "共有されたノート",
       "A distraction-free writing space": "集中して書けるスペース", "Turn clear thoughts into": "考えを", "finished notes.": "完成したノートに。",
       "Write in Markdown, Word, todo, or list format while everything you need stays close and the clutter stays away.": "Markdown、Word、Todo、リスト形式で執筆。必要なものを手元に置き、すっきりと作業できます。",
       "Get started": "始める", "Try the demo": "デモを試す", "Deep work": "集中作業", "Turn down the noise.": "雑音を減らし、", "Turn up your mind.": "思考を深める。",

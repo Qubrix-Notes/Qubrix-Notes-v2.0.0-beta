@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const source = document.getElementById("markdown-input");
   const mode = document.body.dataset.editorMode;
+  const canEdit = !source || source.dataset.canEdit !== "false";
   const tasksRoot = document.querySelector(".task-workspace");
 
   if (tasksRoot && source) {
@@ -28,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = Boolean(task.done);
+        checkbox.disabled = !canEdit;
         checkbox.addEventListener("change", () => { tasks[index].done = checkbox.checked; render(); });
         const text = document.createElement("span");
         text.textContent = task.text;
@@ -35,12 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "task-remove";
+        remove.hidden = !canEdit;
         remove.setAttribute("aria-label", `Remove ${task.text}`);
         remove.textContent = "×";
         remove.addEventListener("click", () => { tasks.splice(index, 1); render(); });
         item.append(label, remove); list.append(item);
       });
       empty.hidden = tasks.length > 0;
+      if (form) form.hidden = !canEdit;
       if (progress) {
         const done = tasks.filter((task) => task.done).length;
         progress.querySelector(".checklist-progress-label").textContent = `${done} of ${tasks.length} complete`;
@@ -60,6 +64,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (mode === "word" && source && window.Quill) {
     const quill = new Quill("#quill-editor", { theme: "snow", modules: { toolbar: "#quill-toolbar" }, placeholder: "Write something worth remembering..." });
+    quill.enable(canEdit);
+    if (!canEdit) {
+      document.querySelectorAll("#quill-toolbar button, #quill-toolbar select").forEach((control) => { control.disabled = true; });
+    }
     if (source.value.trim()) {
       try { quill.setContents(JSON.parse(source.value)); }
       catch { quill.root.innerHTML = source.value; }

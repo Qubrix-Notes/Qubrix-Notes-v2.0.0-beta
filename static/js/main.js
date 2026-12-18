@@ -533,6 +533,12 @@ const initializePage = () => {
   const mdReading = document.querySelector(".reading-interface");
 
   if (mdWriting && mdReading) {
+    const canEditDocument = mdWriting.dataset.canEdit !== "false";
+    if (!canEditDocument) {
+      mdWriting.readOnly = true;
+      const titleInput = document.getElementById("doc-title");
+      if (titleInput) titleInput.readOnly = true;
+    }
     mdWriting.dataset.dirty = "false";
 
     const getSyncScrollSetting = () => {
@@ -597,7 +603,7 @@ const initializePage = () => {
       });
     }
 
-    if (titleInput && saveButton && saveStatus) {
+    if (titleInput && saveButton && saveStatus && canEditDocument) {
       const saveDocument = async () => {
         if (saveInProgress) return false;
         saveInProgress = true;
@@ -627,6 +633,8 @@ const initializePage = () => {
           }
 
           mdWriting.dataset.documentId = String(result.id);
+          const shareButton = document.getElementById("share-doc-btn");
+          if (shareButton) shareButton.disabled = false;
           savedContentSnapshot = savedContent;
           savedTitleSnapshot = savedTitle;
           const contentChanged = mdWriting.value !== savedContent;

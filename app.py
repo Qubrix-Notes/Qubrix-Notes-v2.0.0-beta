@@ -145,6 +145,16 @@ def init_db():
             );
             ALTER TABLE public.documents
                 ADD COLUMN IF NOT EXISTS editor_mode TEXT NOT NULL DEFAULT 'markdown';
+            CREATE TABLE IF NOT EXISTS public.document_collaborators (
+                document_id BIGINT NOT NULL REFERENCES public.documents(id) ON DELETE CASCADE,
+                user_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+                permission TEXT NOT NULL CHECK (permission IN ('view', 'edit')),
+                shared_by BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (document_id, user_id)
+            );
+            CREATE INDEX IF NOT EXISTS document_collaborators_user_id_idx
+                ON public.document_collaborators(user_id);
             """
         )
         conn.commit()
@@ -191,6 +201,26 @@ def get_current_user():
 
     return user
 
+def get_document_access(conn, document_id, user_id):
+    return conn.execute(
+        """
+        SELECT d.id, d.title, d.content, d.editor_mode, d.updated_at, d.user_id,
+               CASE WHEN d.user_id = %s THEN 'owner' ELSE c.permission END AS access_role
+        FROM public.documents AS d
+        LEFT JOIN public.document_collaborators AS c
+          ON c.document_id = d.id AND c.user_id = %s
+        WHERE d.id = %s AND (d.user_id = %s OR c.user_id = %s)
+        """,
+        (user_id, user_id, document_id, user_id, user_id),
+    ).fetchone()
+
+def is_document_owner(conn, document_id, user_id):
+    row = conn.execute(
+        "SELECT 1 FROM public.documents WHERE id = %s AND user_id = %s",
+        (document_id, user_id),
+    ).fetchone()
+    return row is not None
+
 @app.route("/")
 def index():
     if get_current_user() is not None:
@@ -213,12 +243,15 @@ def dashboard():
         try:
             documents = conn.execute(
                 """
-                SELECT id, title, updated_at, editor_mode
-                FROM public.documents
-                WHERE user_id = %s
-                ORDER BY updated_at DESC, id DESC
+                SELECT d.id, d.title, d.updated_at, d.editor_mode,
+                       (d.user_id = %s) AS is_owner
+                FROM public.documents AS d
+                LEFT JOIN public.document_collaborators AS c
+                  ON c.document_id = d.id AND c.user_id = %s
+                WHERE d.user_id = %s OR c.user_id = %s
+                ORDER BY d.updated_at DESC, d.id DESC
                 """,
-                (user["id"],),
+                (user["id"], user["id"], user["id"], user["id"]),
             ).fetchall()
         finally:
             conn.close()
@@ -256,20 +289,17 @@ def editor():
 
     conn = get_db_connection()
 
+    can_edit = True
+    is_owner = True
     try:
         if document_id is not None:
-            document = conn.execute(
-                """
-                SELECT id, title, content, editor_mode
-                FROM public.documents
-                WHERE id = %s AND user_id = %s
-                """,
-                (document_id, user["id"])
-            ).fetchone()
+            document = get_document_access(conn, document_id, user["id"])
 
             if document is None:
                 flash("That saved file could not be found.")
                 return redirect(url_for("dashboard"))
+            is_owner = document["access_role"] == "owner"
+            can_edit = document["access_role"] in {"owner", "edit"}
             editor_mode = document["editor_mode"] or "markdown"
 
         elif request.args.get("new"):
@@ -295,7 +325,9 @@ def editor():
         "index.html",
         current_user=user,
         document=document,
-        editor_mode=editor_mode
+        editor_mode=editor_mode,
+        can_edit=can_edit,
+        is_owner=is_owner,
     )
 
 @app.route("/documents", methods=["POST"])
@@ -367,22 +399,33 @@ def save_document():
                     message="Document ID is invalid."
                 ), 400
 
+            access = get_document_access(conn, document_id, user["id"])
+            if access is None:
+                return jsonify(message="Document was not found."), 404
+            if access["access_role"] not in {"owner", "edit"}:
+                return jsonify(message="You only have permission to view this document."), 403
+
             cursor = conn.execute(
                 """
-                UPDATE public.documents
+                UPDATE public.documents AS d
                 SET title = %s,
                     content = %s,
                     editor_mode = %s,
                     updated_at = CURRENT_TIMESTAMP
-                WHERE id = %s AND user_id = %s
+                WHERE d.id = %s
+                  AND (
+                    d.user_id = %s OR EXISTS (
+                      SELECT 1 FROM public.document_collaborators AS c
+                      WHERE c.document_id = d.id
+                        AND c.user_id = %s AND c.permission = 'edit'
+                    )
+                  )
                 """,
-                (title, content, editor_mode, document_id, user["id"])
+                (title, content, editor_mode, document_id, user["id"], user["id"])
             )
 
             if cursor.rowcount == 0:
-                return jsonify(
-                    message="Document was not found."
-                ), 404
+                return jsonify(message="Document access changed. Reload and try again."), 403
 
         conn.commit()
 
@@ -412,12 +455,16 @@ def list_documents():
     try:
         documents = conn.execute(
             """
-            SELECT id, title, updated_at, editor_mode
-            FROM public.documents
-            WHERE user_id = %s
-            ORDER BY updated_at DESC, id DESC
+                SELECT d.id, d.title, d.updated_at, d.editor_mode,
+                       (d.user_id = %s) AS is_owner,
+                       CASE WHEN d.user_id = %s THEN 'owner' ELSE c.permission END AS access_role
+                FROM public.documents AS d
+                LEFT JOIN public.document_collaborators AS c
+                  ON c.document_id = d.id AND c.user_id = %s
+                WHERE d.user_id = %s OR c.user_id = %s
+                ORDER BY d.updated_at DESC, d.id DESC
             """,
-            (user["id"],)
+                (user["id"], user["id"], user["id"], user["id"], user["id"])
         ).fetchall()
     finally:
         conn.close()
@@ -428,6 +475,8 @@ def list_documents():
                 "id": document["id"],
                 "title": document["title"],
                 "editor_mode": document["editor_mode"],
+                "is_owner": document["is_owner"],
+                "access_role": document["access_role"],
                 "updated_at": document["updated_at"].isoformat() if document["updated_at"] else None
             }
             for document in documents
@@ -446,14 +495,7 @@ def get_document(document_id):
     conn = get_db_connection()
 
     try:
-        document = conn.execute(
-            """
-            SELECT id, title, content, editor_mode
-            FROM public.documents
-            WHERE id = %s AND user_id = %s
-            """,
-            (document_id, user["id"])
-        ).fetchone()
+        document = get_document_access(conn, document_id, user["id"])
     finally:
         conn.close()
 
@@ -466,8 +508,120 @@ def get_document(document_id):
         id=document["id"],
         title=document["title"],
         content=document["content"],
-        editor_mode=document["editor_mode"]
+        editor_mode=document["editor_mode"],
+        access_role=document["access_role"],
+        can_edit=document["access_role"] in {"owner", "edit"},
     )
+
+@app.route("/documents/<int:document_id>/collaborators", methods=["GET", "POST"])
+def document_collaborators(document_id):
+    user = get_current_user()
+    if user is None:
+        return jsonify(message="Please log in to manage document sharing."), 401
+
+    conn = get_db_connection()
+    try:
+        if not is_document_owner(conn, document_id, user["id"]):
+            return jsonify(message="Only the document owner can manage sharing."), 403
+
+        if request.method == "GET":
+            collaborators = conn.execute(
+                """
+                SELECT c.user_id, u.name, u.email, c.permission, c.created_at
+                FROM public.document_collaborators AS c
+                JOIN public.users AS u ON u.id = c.user_id
+                WHERE c.document_id = %s
+                ORDER BY lower(u.email)
+                """,
+                (document_id,),
+            ).fetchall()
+            return jsonify(
+                collaborators=[
+                    {
+                        "user_id": collaborator["user_id"],
+                        "name": collaborator["name"],
+                        "email": collaborator["email"],
+                        "permission": collaborator["permission"],
+                    }
+                    for collaborator in collaborators
+                ]
+            )
+
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify(message="A valid collaborator is required."), 400
+        email = data.get("email", "")
+        permission = data.get("permission", "edit")
+        if not isinstance(email, str) or not email.strip() or len(email) > 254:
+            return jsonify(message="Enter a valid email address."), 400
+        email = email.strip().lower()
+        if not isinstance(permission, str) or permission not in {"view", "edit"}:
+            return jsonify(message="Choose view or edit permission."), 400
+
+        collaborator = conn.execute(
+            "SELECT id, name, email FROM public.users WHERE lower(email) = %s",
+            (email,),
+        ).fetchone()
+        if collaborator is None:
+            return jsonify(message="That email is not registered with Qubrix Notes yet."), 404
+        if collaborator["id"] == user["id"]:
+            return jsonify(message="You already own this document."), 400
+
+        conn.execute(
+            """
+            INSERT INTO public.document_collaborators
+                (document_id, user_id, permission, shared_by)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (document_id, user_id)
+            DO UPDATE SET permission = EXCLUDED.permission,
+                          shared_by = EXCLUDED.shared_by
+            """,
+            (document_id, collaborator["id"], permission, user["id"]),
+        )
+        conn.commit()
+        return jsonify(
+            collaborator={
+                "user_id": collaborator["id"],
+                "name": collaborator["name"],
+                "email": collaborator["email"],
+                "permission": permission,
+            }
+        ), 201
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+@app.route(
+    "/documents/<int:document_id>/collaborators/<int:collaborator_id>",
+    methods=["DELETE"],
+)
+def remove_document_collaborator(document_id, collaborator_id):
+    user = get_current_user()
+    if user is None:
+        return jsonify(message="Please log in to manage document sharing."), 401
+
+    conn = get_db_connection()
+    try:
+        if not is_document_owner(conn, document_id, user["id"]):
+            return jsonify(message="Only the document owner can manage sharing."), 403
+        result = conn.execute(
+            """
+            DELETE FROM public.document_collaborators
+            WHERE document_id = %s AND user_id = %s
+            """,
+            (document_id, collaborator_id),
+        )
+        if result.rowcount == 0:
+            return jsonify(message="Collaborator was not found."), 404
+        conn.commit()
+        return jsonify(removed=True)
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 @app.route("/documents/<int:document_id>/delete", methods=["POST"])
 def delete_document(document_id):

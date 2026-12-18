@@ -440,6 +440,16 @@
   font-size: 0.8rem;
 }
 
+.file-info .shared-badge {
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8efff;
+  color: #31559a;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
 .file-open {
   color: var(--muted);
   font-size: 0.84rem;

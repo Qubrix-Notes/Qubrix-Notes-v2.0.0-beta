@@ -2268,3 +2268,102 @@ body.dark-theme .discard-doc-button:hover {
     margin-left: auto;
   }
 }
+
+.share-doc-button,
+.collaborator-remove {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(223, 230, 239, 0.4);
+  border-radius: 7px;
+  background: #17243a;
+  color: #f7f7f2;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.share-doc-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.share-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: min(85vh, 720px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: #111b2d;
+  color: #e2e8f0;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.share-dialog::backdrop {
+  background: rgba(3, 8, 18, 0.7);
+}
+
+.share-invite-form {
+  display: grid;
+  gap: 12px;
+}
+
+.share-invite-form h2,
+.share-invite-form h3 {
+  margin: 0;
+}
+
+.share-invite-form p,
+.share-invite-form label,
+.share-invite-form output {
+  color: #aebbd0;
+}
+
+.share-invite-form input,
+.share-invite-form select {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  background: #17243a;
+  color: #f7f7f2;
+  font: inherit;
+}
+
+.collaborator-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collaborator-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #263852;
+  border-radius: 8px;
+}
+
+.collaborator-details {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.collaborator-details small {
+  color: #aebbd0;
+}
+
+.collaborator-remove {
+  min-height: 34px;
+  flex: 0 0 auto;
+  color: #fecaca;
+}
+
+.share-invite-form .discard-doc-button {
+  justify-self: end;
+}

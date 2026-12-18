@@ -87,15 +87,18 @@
                   <span class="file-icon" aria-hidden="true">{% if document.editor_mode == 'todo' %}.todo{% elif document.editor_mode == 'list' %}.list{% elif document.editor_mode == 'word' %}.txt{% else %}.md{% endif %}</span>
                   <span class="file-info">
                     <strong>{{ document.title }}</strong>
+                    {% if not document.is_owner %}<small class="shared-badge">Shared with you</small>{% endif %}
                     <small
                       >Edited {{ document.updated_at|relative_time }}</small
                     >
                   </span>
                   <span class="file-open" aria-hidden="true">Open &rarr;</span>
                 </a>
+                {% if document.is_owner %}
                 <form class="dashboard-delete-form" action="{{ url_for('delete_document', document_id=document.id) }}" method="post" onsubmit="return confirm('Delete this file? This cannot be undone.');">
                   <button class="dashboard-delete-button" type="submit" aria-label="Delete {{ document.title }}">Delete</button>
                 </form>
+                {% endif %}
               </li>
               {% endfor %}
             </ul>
@@ -126,8 +129,8 @@
       src="{{ url_for('static', filename='js/dashboard.js') }}"
       defer
     ></script>
-      <script src="{{ url_for('static', filename='js/languages/ja.js') }}?v=2"></script>
-      <script src="{{ url_for('static', filename='js/languages/ta.js') }}?v=2"></script>
-      <script src="{{ url_for('static', filename='js/i18n.js') }}?v=2"></script>
+      <script src="{{ url_for('static', filename='js/languages/ja.js') }}?v=3"></script>
+      <script src="{{ url_for('static', filename='js/languages/ta.js') }}?v=3"></script>
+      <script src="{{ url_for('static', filename='js/i18n.js') }}?v=3"></script>
   </body>
 </html>

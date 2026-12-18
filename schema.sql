@@ -16,3 +16,15 @@ create table if not exists public.documents (
 
 alter table public.documents
     add column if not exists editor_mode text not null default 'markdown';
+
+create table if not exists public.document_collaborators (
+    document_id bigint not null references public.documents(id) on delete cascade,
+    user_id bigint not null references public.users(id) on delete cascade,
+    permission text not null check (permission in ('view', 'edit')),
+    shared_by bigint not null references public.users(id) on delete cascade,
+    created_at timestamptz not null default now(),
+    primary key (document_id, user_id)
+);
+
+create index if not exists document_collaborators_user_id_idx
+    on public.document_collaborators(user_id);
