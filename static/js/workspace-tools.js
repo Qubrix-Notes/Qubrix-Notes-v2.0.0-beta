@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = tasksRoot.querySelector(".task-add-form");
     const input = tasksRoot.querySelector(".task-new-input");
     const progress = tasksRoot.querySelector(".checklist-progress");
-    const render = () => {
+    const render = (syncSource = true) => {
       list.replaceChildren();
       tasks.forEach((task, index) => {
         const item = document.createElement("li");
@@ -50,9 +50,24 @@ document.addEventListener("DOMContentLoaded", () => {
         progress.querySelector(".checklist-progress-label").textContent = `${done} of ${tasks.length} complete`;
         progress.querySelector("i").style.width = `${tasks.length ? (done / tasks.length) * 100 : 0}%`;
       }
-      source.value = JSON.stringify(tasks);
-      source.dispatchEvent(new Event("input", { bubbles: true }));
+      if (syncSource) {
+        source.value = JSON.stringify(tasks);
+        source.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     };
+    document.addEventListener("qubrix:remote-document", () => {
+      try {
+        const remoteTasks = JSON.parse(source.value || "[]");
+        if (Array.isArray(remoteTasks)) {
+          tasks = remoteTasks
+            .filter((task) => task && typeof task.text === "string")
+            .map((task) => ({ text: task.text, done: Boolean(task.done) }));
+          render(false);
+        }
+      } catch {
+        // Keep the current task view if a remote payload isn't valid JSON.
+      }
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const text = input.value.trim();
@@ -64,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (mode === "word" && source && window.Quill) {
     const quill = new Quill("#quill-editor", { theme: "snow", modules: { toolbar: "#quill-toolbar" }, placeholder: "Write something worth remembering..." });
+    window.qubrixQuill = quill;
     quill.enable(canEdit);
     if (!canEdit) {
       document.querySelectorAll("#quill-toolbar button, #quill-toolbar select").forEach((control) => { control.disabled = true; });
@@ -72,9 +88,22 @@ document.addEventListener("DOMContentLoaded", () => {
       try { quill.setContents(JSON.parse(source.value)); }
       catch { quill.root.innerHTML = source.value; }
     }
+    let applyingRemoteDocument = false;
     quill.on("text-change", () => {
+      if (applyingRemoteDocument) return;
       source.value = quill.root.innerHTML;
       source.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    document.addEventListener("qubrix:remote-document", (event) => {
+      const remoteContent = event.detail?.content;
+      if (typeof remoteContent !== "string") return;
+      applyingRemoteDocument = true;
+      try {
+        quill.setContents(JSON.parse(remoteContent));
+      } catch {
+        quill.root.innerHTML = remoteContent;
+      }
+      applyingRemoteDocument = false;
     });
     document.querySelector(".document-workspace").classList.add("is-ready");
   }

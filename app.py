@@ -155,6 +155,14 @@ def init_db():
             );
             CREATE INDEX IF NOT EXISTS document_collaborators_user_id_idx
                 ON public.document_collaborators(user_id);
+            CREATE TABLE IF NOT EXISTS public.document_presence (
+                document_id BIGINT NOT NULL REFERENCES public.documents(id) ON DELETE CASCADE,
+                user_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+                cursor_start INTEGER NOT NULL DEFAULT 0,
+                cursor_end INTEGER NOT NULL DEFAULT 0,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (document_id, user_id)
+            );
             """
         )
         conn.commit()
@@ -350,6 +358,7 @@ def save_document():
     content = data.get("content")
     document_id = data.get("id")
     editor_mode = data.get("editor_mode", "markdown")
+    expected_version = data.get("updated_at")
 
     if not isinstance(title, str) or not isinstance(content, str):
         return jsonify(
@@ -358,6 +367,9 @@ def save_document():
 
     if editor_mode not in {"word", "markdown", "todo", "list"}:
         return jsonify(message="Document editor mode is invalid."), 400
+    if expected_version is not None and not isinstance(expected_version, str):
+        return jsonify(message="Document version is invalid."), 400
+    expected_version = expected_version or None
 
     title = title.strip() or "Untitled"
 
@@ -404,6 +416,8 @@ def save_document():
                 return jsonify(message="Document was not found."), 404
             if access["access_role"] not in {"owner", "edit"}:
                 return jsonify(message="You only have permission to view this document."), 403
+            if expected_version and expected_version != access["updated_at"].isoformat():
+                return jsonify(message="This note changed in another session. Reload before saving."), 409
 
             cursor = conn.execute(
                 """
@@ -420,14 +434,24 @@ def save_document():
                         AND c.user_id = %s AND c.permission = 'edit'
                     )
                   )
+                  AND (%s::timestamptz IS NULL OR d.updated_at = %s::timestamptz)
                 """,
-                (title, content, editor_mode, document_id, user["id"], user["id"])
+                (
+                    title, content, editor_mode, document_id, user["id"], user["id"],
+                    expected_version, expected_version,
+                )
             )
 
             if cursor.rowcount == 0:
+                if expected_version:
+                    return jsonify(message="This note changed in another session. Reload before saving."), 409
                 return jsonify(message="Document access changed. Reload and try again."), 403
 
         conn.commit()
+        updated_at = conn.execute(
+            "SELECT updated_at FROM public.documents WHERE id = %s",
+            (document_id,),
+        ).fetchone()["updated_at"].isoformat()
 
     except Exception:
         conn.rollback()
@@ -438,7 +462,8 @@ def save_document():
 
     return jsonify(
         id=document_id,
-        title=title
+        title=title,
+        updated_at=updated_at,
     ), 200
 
 @app.route("/documents", methods=["GET"])
@@ -512,6 +537,112 @@ def get_document(document_id):
         access_role=document["access_role"],
         can_edit=document["access_role"] in {"owner", "edit"},
     )
+
+@app.route("/documents/<int:document_id>/live", methods=["GET"])
+def get_live_document(document_id):
+    user = get_current_user()
+    if user is None:
+        return jsonify(message="Please log in to open this document."), 401
+
+    cursor_colors = ["#e85d75", "#7c6cf2", "#159d89", "#d28b18", "#2785d1", "#bb5bc2"]
+    conn = get_db_connection()
+    try:
+        document = get_document_access(conn, document_id, user["id"])
+        if document is None:
+            return jsonify(message="Document was not found."), 404
+
+        collaborator_count = conn.execute(
+            "SELECT COUNT(*) AS total FROM public.document_collaborators WHERE document_id = %s",
+            (document_id,),
+        ).fetchone()["total"]
+        active_cursors = conn.execute(
+            """
+            SELECT p.user_id, u.name, p.cursor_start, p.cursor_end
+            FROM public.document_presence AS p
+            JOIN public.users AS u ON u.id = p.user_id
+            WHERE p.document_id = %s
+              AND p.user_id <> %s
+              AND p.updated_at > CURRENT_TIMESTAMP - INTERVAL '20 seconds'
+              AND (
+                p.user_id = (SELECT owner.user_id FROM public.documents AS owner WHERE owner.id = p.document_id)
+                OR EXISTS (
+                  SELECT 1 FROM public.document_collaborators AS c
+                  WHERE c.document_id = p.document_id AND c.user_id = p.user_id
+                )
+              )
+            """,
+            (document_id, user["id"]),
+        ).fetchall()
+    finally:
+        conn.close()
+
+    document_version = document["updated_at"].isoformat()
+    requested_version = request.args.get("since")
+    return jsonify(
+        id=document["id"],
+        title=document["title"],
+        content=document["content"] if requested_version != document_version else None,
+        editor_mode=document["editor_mode"],
+        access_role=document["access_role"],
+        can_edit=document["access_role"] in {"owner", "edit"},
+        updated_at=document_version,
+        collaborators_count=collaborator_count,
+        cursors=[
+            {
+                "user_id": cursor["user_id"],
+                "name": cursor["name"],
+                "start": cursor["cursor_start"],
+                "end": cursor["cursor_end"],
+                "color": cursor_colors[int(cursor["user_id"]) % len(cursor_colors)],
+            }
+            for cursor in active_cursors
+        ],
+    )
+
+@app.route("/documents/<int:document_id>/presence", methods=["POST"])
+def update_document_presence(document_id):
+    user = get_current_user()
+    if user is None:
+        return jsonify(message="Please log in to share your cursor."), 401
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(message="Cursor position is invalid."), 400
+    cursor_start = data.get("start", 0)
+    cursor_end = data.get("end", cursor_start)
+    if (
+        isinstance(cursor_start, bool)
+        or not isinstance(cursor_start, int)
+        or isinstance(cursor_end, bool)
+        or not isinstance(cursor_end, int)
+        or min(cursor_start, cursor_end) < 0
+        or max(cursor_start, cursor_end) > 2_000_000
+    ):
+        return jsonify(message="Cursor position is invalid."), 400
+
+    conn = get_db_connection()
+    try:
+        if get_document_access(conn, document_id, user["id"]) is None:
+            return jsonify(message="Document was not found."), 404
+        conn.execute(
+            """
+            INSERT INTO public.document_presence
+                (document_id, user_id, cursor_start, cursor_end, updated_at)
+            VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP)
+            ON CONFLICT (document_id, user_id)
+            DO UPDATE SET cursor_start = EXCLUDED.cursor_start,
+                          cursor_end = EXCLUDED.cursor_end,
+                          updated_at = CURRENT_TIMESTAMP
+            """,
+            (document_id, user["id"], cursor_start, cursor_end),
+        )
+        conn.commit()
+        return jsonify(updated=True)
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 @app.route("/documents/<int:document_id>/collaborators", methods=["GET", "POST"])
 def document_collaborators(document_id):

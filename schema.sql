@@ -28,3 +28,12 @@ create table if not exists public.document_collaborators (
 
 create index if not exists document_collaborators_user_id_idx
     on public.document_collaborators(user_id);
+
+create table if not exists public.document_presence (
+    document_id bigint not null references public.documents(id) on delete cascade,
+    user_id bigint not null references public.users(id) on delete cascade,
+    cursor_start integer not null default 0,
+    cursor_end integer not null default 0,
+    updated_at timestamptz not null default now(),
+    primary key (document_id, user_id)
+);

@@ -597,6 +597,21 @@ const initializePage = () => {
       (titleInput?.value.trim() || "Untitled") !== savedTitleSnapshot;
     let saveInProgress = false;
 
+    window.qubrixApplyRemoteDocument = (remoteDocument, force = false) => {
+      if (!remoteDocument || typeof remoteDocument.content !== "string") return false;
+      if (!force && canEditDocument && (hasUnsavedChanges() || saveInProgress)) return false;
+      mdWriting.value = remoteDocument.content;
+      if (titleInput && typeof remoteDocument.title === "string") titleInput.value = remoteDocument.title;
+      savedContentSnapshot = mdWriting.value;
+      savedTitleSnapshot = titleInput?.value.trim() || "Untitled";
+      mdWriting.dataset.documentVersion = remoteDocument.updated_at || mdWriting.dataset.documentVersion;
+      mdWriting.dataset.dirty = "false";
+      updatePreview();
+      if (saveStatus) saveStatus.textContent = "Live update received.";
+      document.dispatchEvent(new CustomEvent("qubrix:remote-document", { detail: remoteDocument }));
+      return true;
+    };
+
     if (titleInput) {
       titleInput.addEventListener("input", () => {
         mdWriting.dataset.dirty = "true";
@@ -623,16 +638,18 @@ const initializePage = () => {
               title: savedTitle,
               content: savedContent,
               editor_mode: mdWriting.dataset.editorMode || "markdown",
+              updated_at: mdWriting.dataset.documentVersion || null,
             }),
           });
           const result = await response.json();
           if (!response.ok) {
-            throw new Error(
-              result.message || `Save failed (HTTP ${response.status}).`,
-            );
+            const error = new Error(result.message || `Save failed (HTTP ${response.status}).`);
+            error.status = response.status;
+            throw error;
           }
 
           mdWriting.dataset.documentId = String(result.id);
+          mdWriting.dataset.documentVersion = result.updated_at || "";
           const shareButton = document.getElementById("share-doc-btn");
           if (shareButton) shareButton.disabled = false;
           savedContentSnapshot = savedContent;
@@ -646,12 +663,17 @@ const initializePage = () => {
         } catch (error) {
           console.error("Could not save document:", error);
           saveStatus.textContent = error.message || "Could not save document.";
+          if (error.status === 409) {
+            mdWriting.dataset.syncConflict = "true";
+            document.dispatchEvent(new CustomEvent("qubrix:sync-conflict"));
+          }
           return false;
         } finally {
           saveInProgress = false;
           saveButton.disabled = false;
         }
       };
+      window.qubrixSaveDocument = saveDocument;
 
       const discardDialog = document.getElementById("discard-changes-dialog");
       const saveChangesButton = document.getElementById("save-changes-btn");
