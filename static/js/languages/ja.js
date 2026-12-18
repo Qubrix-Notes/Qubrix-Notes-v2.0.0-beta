@@ -1,6 +1,6 @@
 window.QUBRIX_LOCALES = window.QUBRIX_LOCALES || {};
 window.QUBRIX_LOCALES.ja = {
-      "Language": "言語", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
+      "Language": "言語", "Change language": "言語を変更", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
       "Features": "機能", "Team": "チーム", "Demo": "デモ", "Log in": "ログイン", "Sign up": "登録",
       "A distraction-free writing space": "集中して書けるスペース", "Turn clear thoughts into": "考えを", "finished notes.": "完成したノートに。",
       "Write in Markdown, Word, todo, or list format while everything you need stays close and the clutter stays away.": "Markdown、Word、Todo、リスト形式で執筆。必要なものを手元に置き、すっきりと作業できます。",

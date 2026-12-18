@@ -1,6 +1,6 @@
 window.QUBRIX_LOCALES = window.QUBRIX_LOCALES || {};
 window.QUBRIX_LOCALES.ta = {
-      "Language": "மொழி", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
+      "Language": "மொழி", "Change language": "மொழியை மாற்று", "English": "English", "日本語": "日本語", "தமிழ்": "தமிழ்",
       "Features": "அம்சங்கள்", "Team": "குழு", "Demo": "செயல்விளக்கம்", "Log in": "உள்நுழை", "Sign up": "பதிவு செய்",
       "A distraction-free writing space": "கவனச்சிதறல் இல்லாத எழுத்திடம்", "Turn clear thoughts into": "தெளிவான எண்ணங்களை", "finished notes.": "முழுமையான குறிப்புகளாக்குங்கள்.",
       "Write in Markdown, Word, todo, or list format while everything you need stays close and the clutter stays away.": "Markdown, Word, Todo அல்லது பட்டியல் வடிவில் எழுதுங்கள். தேவையானவை அருகில், தேவையற்றவை விலகி இருக்கும்.", "Get started": "தொடங்குங்கள்", "Try the demo": "செயல்விளக்கத்தை முயலுங்கள்",
